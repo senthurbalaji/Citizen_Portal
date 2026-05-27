@@ -1,0 +1,409 @@
+/* ============================================================
+   Citizen Profile — Premium Redesign
+   ============================================================ */
+
+/* ── Page Header ──────────────────────────────────────────── */
+.cp-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* ── Header Button Styles ────────────────────────────────── */
+.cp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.cp-btn--primary {
+    background: var(--primary);
+    color: white;
+}
+
+.cp-btn--primary:hover:not(:disabled) {
+    background: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(33, 150, 243, 0.3);
+}
+
+.cp-btn--primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.cp-btn--outline {
+    background: white;
+    color: var(--primary);
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.cp-btn--outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(33, 150, 243, 0.04);
+    transform: translateY(-1px);
+}
+
+.cp-btn--ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1.5px solid var(--border);
+}
+
+.cp-btn--ghost:hover {
+    background: var(--bg-soft);
+    color: var(--primary);
+}
+
+/* ── Avatar Card (left column) ───────────────────────────── */
+.cp-avatar-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: box-shadow 0.2s;
+}
+
+.cp-avatar-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.cp-banner {
+    height: 110px;
+    background: linear-gradient(135deg, #0D47A1 0%, #1976D2 50%, #42A5F5 100%);
+    position: relative;
+}
+
+.cp-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: white;
+    border-radius: 50% 50% 0 0 / 30px;
+}
+
+.cp-avatar-ring {
+    position: relative;
+    margin-top: -55px;
+    display: flex;
+    justify-content: center;
+    z-index: 1;
+}
+
+.cp-avatar-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1D4ED8, #7C3AED);
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid white;
+    box-shadow: 0 8px 24px rgba(13, 71, 161, 0.3);
+}
+
+.cp-avatar-circle i {
+    font-size: 2.5rem;
+}
+
+.cp-avatar-body {
+    padding: 1rem 1.5rem 1.75rem;
+}
+
+.cp-display-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 2px;
+}
+
+.cp-display-email {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    word-break: break-all;
+}
+
+.cp-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 0.5rem;
+}
+
+.cp-since-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+/* ── Quick Actions Card ──────────────────────────────────── */
+.cp-action-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.cp-action-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    padding: 0 4px 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.cp-action-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    margin-bottom: 4px;
+    text-align: left;
+}
+
+.cp-action-btn i:first-child {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+}
+
+.cp-action-btn--support i:first-child {
+    background: #EFF6FF;
+    color: #3B82F6;
+}
+
+.cp-action-btn--history i:first-child {
+    background: #F5F3FF;
+    color: #8B5CF6;
+}
+
+.cp-action-btn--complaints i:first-child {
+    background: #FFF7ED;
+    color: #F97316;
+}
+
+.cp-action-btn--logout i:first-child {
+    background: #FEF2F2;
+    color: #EF4444;
+}
+
+.cp-action-btn:hover {
+    background: var(--bg-soft);
+    transform: translateX(2px);
+}
+
+.cp-action-btn--logout {
+    color: #EF4444;
+}
+
+.cp-action-btn--logout:hover {
+    background: #FEF2F2;
+}
+
+.cp-action-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0;
+}
+
+/* ── Stats Strip ─────────────────────────────────────────── */
+.cp-stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.1rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cp-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.cp-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin: 0 auto 0.5rem;
+}
+
+.cp-stat-value {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.cp-stat-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ── Info Card ───────────────────────────────────────────── */
+.cp-info-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.cp-info-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-soft, #F8FAFF);
+}
+
+.cp-info-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.cp-info-card-title i {
+    color: var(--accent);
+}
+
+.cp-secure-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+    padding: 4px 10px;
+    border-radius: 50px;
+}
+
+.cp-info-card>.row {
+    padding: 1.75rem;
+    margin: 0;
+}
+
+/* ── Form Fields ─────────────────────────────────────────── */
+.cp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cp-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.cp-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--primary);
+    padding: 10px 14px;
+    background: var(--bg-soft, #F8FAFF);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+}
+
+.cp-value--locked {
+    color: var(--text-muted);
+    gap: 8px;
+}
+
+.cp-lock-icon {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.cp-input {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    width: 100%;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.cp-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.12);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .cp-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cp-info-card>.row {
+        padding: 1.25rem;
+    }
+}

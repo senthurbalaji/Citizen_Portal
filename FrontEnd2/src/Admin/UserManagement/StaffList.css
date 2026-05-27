@@ -1,0 +1,214 @@
+/* Staff List Premium Styles */
+.admin-staff-container {
+    padding: 0 1rem 2rem 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.admin-staff-header {
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-staff-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--admin-dark);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.5px;
+}
+
+.admin-staff-subtitle {
+    color: var(--admin-text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.admin-staff-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--admin-shadow-md);
+    border: 1px solid var(--admin-border);
+    overflow: hidden;
+}
+
+/* Premium Table Styles */
+.admin-staff-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-staff-thead tr th {
+    background-color: var(--admin-light);
+    color: var(--admin-text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-staff-table tbody tr td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--admin-border);
+    vertical-align: middle;
+    transition: background-color 0.2s;
+}
+
+.admin-staff-table tbody tr:hover td {
+    background-color: var(--admin-light);
+}
+
+.admin-staff-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Avatar & Name */
+.admin-staff-avatar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-staff-avatar {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--admin-primary), #6366f1);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+}
+
+.admin-staff-name {
+    font-weight: 700;
+    color: var(--admin-dark);
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.admin-staff-id {
+    font-size: 0.75rem;
+    color: var(--admin-text-muted);
+}
+
+/* Role & Badge */
+.admin-staff-role {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--admin-text-main);
+}
+
+.admin-staff-dept-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    background-color: var(--admin-light);
+    color: var(--admin-text-muted);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+
+/* Status Badge */
+.status-active {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #059669;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.status-active::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background-color: #059669;
+    border-radius: 50%;
+}
+
+.status-inactive {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.status-inactive::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background-color: #dc2626;
+    border-radius: 50%;
+}
+
+/* Actions */
+.admin-staff-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.btn-action-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--admin-border);
+    background: white;
+    color: var(--admin-text-muted);
+    transition: all 0.2s;
+}
+
+.btn-action-icon:hover {
+    background-color: var(--admin-light);
+    color: var(--admin-primary);
+    border-color: var(--admin-primary);
+}
+
+.btn-action-status {
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.btn-status-lock {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+.btn-status-lock:hover {
+    background-color: rgba(239, 68, 68, 0.2);
+}
+
+.btn-status-unlock {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #059669;
+}
+
+.btn-status-unlock:hover {
+    background-color: rgba(16, 185, 129, 0.2);
+}

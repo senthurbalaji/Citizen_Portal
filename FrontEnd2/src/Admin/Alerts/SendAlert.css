@@ -1,0 +1,16 @@
+/* SendAlert - scoped styles only */
+
+/* Scrollbar for the active alert feed */
+.dashboard-content-card>div[style*="overflow"] {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 130, 246, 0.25) transparent;
+}
+
+.dashboard-content-card>div[style*="overflow"]::-webkit-scrollbar {
+    width: 5px;
+}
+
+.dashboard-content-card>div[style*="overflow"]::-webkit-scrollbar-thumb {
+    background-color: rgba(59, 130, 246, 0.25);
+    border-radius: 10px;
+}

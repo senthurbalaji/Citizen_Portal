@@ -1,0 +1,233 @@
+/* Premium Citizen Detail Styling */
+
+.citizen-detail-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* Glassmorphic Profile Card */
+.citizen-profile-glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    border-radius: var(--radius-2xl);
+    padding: 2.5rem 2rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    position: relative;
+}
+
+.citizen-profile-glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+    opacity: 0.15;
+    z-index: 0;
+}
+
+.citizen-profile-glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.citizen-avatar-glow {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+    position: relative;
+    z-index: 1;
+    border: 4px solid white;
+    transition: transform 0.5s ease;
+}
+
+.citizen-profile-glass-card:hover .citizen-avatar-glow {
+    transform: scale(1.05) rotate(5deg);
+}
+
+/* Stat Widgets */
+.citizen-stat-widget {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.citizen-stat-widget::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: left;
+}
+
+.citizen-stat-widget:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.citizen-stat-widget:hover::after {
+    transform: scaleX(1);
+}
+
+.citizen-stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.citizen-stat-primary .citizen-stat-icon {
+    background: var(--bg-soft-primary);
+    color: var(--primary);
+}
+
+.citizen-stat-success .citizen-stat-icon {
+    background: var(--bg-soft-success);
+    color: var(--success);
+}
+
+.citizen-stat-widget:hover .citizen-stat-icon {
+    transform: scale(1.1);
+}
+
+.citizen-stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1;
+    margin: 0;
+}
+
+/* Info List */
+.citizen-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.citizen-info-item {
+    padding: 1rem 0;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.citizen-info-item:last-child {
+    border-bottom: none;
+}
+
+.citizen-info-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.citizen-info-value {
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.citizen-info-value i {
+    color: var(--primary);
+    opacity: 0.7;
+}
+
+/* Content Cards */
+.citizen-content-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.citizen-content-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.citizen-section-title {
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.citizen-section-title i {
+    color: var(--primary);
+    background: var(--bg-soft-primary);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Table Enhancements */
+.citizen-activity-table th {
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    border: none;
+}
+
+.citizen-activity-table td {
+    padding: 1.25rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.citizen-activity-table tr:hover td {
+    background-color: var(--bg-soft-primary);
+}

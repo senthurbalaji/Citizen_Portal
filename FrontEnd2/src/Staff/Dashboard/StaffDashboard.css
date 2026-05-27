@@ -1,0 +1,289 @@
+/* Staff Dashboard Styles - Modern */
+.staff-dashboard-welcome {
+    background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+    box-shadow: var(--shadow-lg);
+    padding: 3rem;
+    border-radius: var(--radius-2xl);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.staff-dashboard-welcome::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+    filter: blur(40px);
+}
+
+.staff-dashboard-welcome::before {
+    content: "";
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+    filter: blur(50px);
+}
+
+.staff-dashboard-welcome-title {
+    font-weight: 800;
+    color: white;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+    font-size: 2rem;
+}
+
+.staff-dashboard-welcome-subtitle {
+    margin-bottom: 0;
+    opacity: 0.9;
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* KPI Cards */
+.staff-dashboard-kpi-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    height: 100%;
+    background-color: var(--card-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.staff-dashboard-kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    transition: background 0.3s ease;
+}
+
+.staff-dashboard-kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-subtle);
+}
+
+.staff-dashboard-kpi-card:hover::before {
+    background: var(--accent);
+}
+
+.staff-dashboard-kpi-label {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.staff-dashboard-kpi-value {
+    font-weight: 800;
+    font-size: 2.25rem;
+    color: var(--text-main);
+    margin-bottom: 0;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.staff-dashboard-kpi-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.25rem;
+    background-color: var(--bg-soft);
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.staff-dashboard-kpi-card:hover .staff-dashboard-kpi-icon-wrapper {
+    background-color: var(--accent);
+    color: white;
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+}
+
+/* Chart Cards */
+.staff-dashboard-chart-card {
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    background: var(--card-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.staff-dashboard-chart-title {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 2rem;
+    font-size: 1.25rem;
+}
+
+/* Tasks Card */
+.staff-dashboard-tasks-card {
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    background: var(--card-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.staff-dashboard-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.staff-dashboard-card-title {
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 1.25rem;
+    margin-bottom: 0;
+}
+
+.staff-dashboard-view-all {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+}
+
+.staff-dashboard-view-all:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+/* Table Styles */
+.staff-dashboard-table {
+    margin-bottom: 0;
+}
+
+.staff-dashboard-table thead th {
+    background-color: var(--bg-soft);
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    border-top: none;
+}
+
+.staff-dashboard-table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.staff-dashboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.staff-dashboard-table tbody tr:hover {
+    background-color: var(--bg-soft);
+}
+
+.staff-dashboard-id-cell {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.staff-dashboard-status-dot {
+    height: 8px;
+    width: 8px;
+    background-color: #cbd5e1;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.staff-dashboard-status-dot.success {
+    background-color: var(--success);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.staff-dashboard-status-dot.warning {
+    background-color: var(--warning);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+}
+
+.staff-dashboard-status-dot.danger {
+    background-color: var(--danger);
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+/* Schedule Card */
+.staff-dashboard-schedule-card {
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    background: var(--card-bg);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-dashboard-timeline {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-lg);
+    margin: 1rem 0;
+    background-color: var(--bg-soft);
+}
+
+.staff-dashboard-status-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background-color: #F0F9FF;
+    border: 1px solid #BAE6FD;
+    border-radius: var(--radius-lg);
+    color: #0369A1;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.staff-dashboard-status-alert i {
+    font-size: 1.1rem;
+}

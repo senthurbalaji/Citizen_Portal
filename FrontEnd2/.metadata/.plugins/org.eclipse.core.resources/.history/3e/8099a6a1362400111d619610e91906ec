@@ -1,0 +1,40 @@
+package set2;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+
+public class Ques1 {
+	public static void main(String arg[]) throws Exception {
+
+		BufferedReader sc = new BufferedReader(new InputStreamReader(System.in));
+
+		int n = Integer.parseInt(sc.readLine());
+
+		int arr[] = new int[n];
+		for (int i = 0; i < n; i++) {
+			arr[i] = Integer.parseInt(sc.readLine());
+		}
+
+		int q = Integer.parseInt(sc.readLine());
+
+		int sum = 0;
+
+		for (int i = 0; i < q; i++) {
+			int type = Integer.parseInt(sc.readLine());
+			int l = Integer.parseInt(sc.readLine());
+			int r = Integer.parseInt(sc.readLine());
+
+			if (type == 1) {
+				for (int j = l; j <= r; j++) {
+					arr[j] = (j - l + 1) * arr[l];
+				}
+			} else {
+				for (int j = l; j <= r; j++) {
+					sum += arr[j];
+				}
+			}
+		}
+
+		System.out.println(sum);
+	}
+}

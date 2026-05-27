@@ -1,0 +1,176 @@
+/* Create Staff Premium Styles */
+.admin-createstaff-container {
+    padding: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.admin-createstaff-header {
+    margin-bottom: 2rem;
+}
+
+.admin-createstaff-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--admin-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.admin-createstaff-subtitle {
+    color: var(--admin-text-muted);
+    font-size: 0.95rem;
+}
+
+/* Tabs */
+.admin-cs-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--admin-border);
+    padding-bottom: 1rem;
+}
+
+.admin-cs-tab {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    background: transparent;
+    color: var(--admin-text-muted);
+    transition: all 0.2s ease;
+}
+
+.admin-cs-tab:hover {
+    background-color: var(--admin-light);
+    color: var(--admin-primary);
+}
+
+.admin-cs-tab.active {
+    background-color: var(--admin-primary);
+    color: white;
+    box-shadow: var(--admin-shadow-md);
+}
+
+/* Search Area */
+.admin-cs-search-container {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--admin-shadow-sm);
+    margin-bottom: 2rem;
+    border: 1px solid var(--admin-border);
+}
+
+.admin-cs-search-input-group {
+    position: relative;
+}
+
+.admin-cs-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--admin-text-muted);
+}
+
+.admin-cs-search-input {
+    padding-left: 2.75rem;
+    height: 50px;
+    border-radius: 8px;
+    border: 1px solid var(--admin-border);
+    width: 100%;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.admin-cs-search-input:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 3px var(--admin-primary-soft);
+    outline: none;
+}
+
+/* Results */
+.admin-cs-results {
+    margin-top: 1rem;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+}
+
+.admin-cs-result-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--admin-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.2s;
+}
+
+.admin-cs-result-item:last-child {
+    border-bottom: none;
+}
+
+.admin-cs-result-item:hover {
+    background-color: var(--admin-light);
+}
+
+/* Form Card */
+.admin-createstaff-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--admin-shadow-lg);
+    padding: 2.5rem;
+    border: 1px solid var(--admin-border);
+}
+
+.admin-createstaff-label {
+    font-weight: 600;
+    color: var(--admin-dark);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+    border-color: var(--admin-border);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 3px var(--admin-primary-soft);
+}
+
+.admin-cs-section-header {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--admin-text-muted);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--admin-border);
+    padding-bottom: 0.5rem;
+}
+
+.admin-createstaff-btn {
+    background-color: var(--admin-primary);
+    border: none;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.admin-createstaff-btn:hover {
+    background-color: var(--admin-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--admin-shadow-md);
+}

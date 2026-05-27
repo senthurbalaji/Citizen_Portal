@@ -1,0 +1,128 @@
+/* Admin Sidebar Premium Styles */
+.admin-sidebar-container {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text-muted);
+    border-right: 1px solid var(--border);
+}
+
+/* Logo Section */
+.admin-sidebar-logo-container {
+    height: 70px;
+    /* Match Topbar */
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    background-color: transparent;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+}
+
+.admin-sidebar-logo {
+    height: 28px;
+    width: auto;
+    margin-right: 0.75rem;
+}
+
+.admin-sidebar-brand {
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+/* Navigation */
+.admin-sidebar-nav {
+    flex: 1;
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+/* Scrollbar */
+.admin-sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.admin-sidebar-nav::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+/* Section Title */
+.admin-sidebar-section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 1.25rem 0 0.5rem 0.75rem;
+    opacity: 0.8;
+}
+
+/* Links */
+.admin-sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-lg);
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.admin-sidebar-link i {
+    font-size: 1.1rem;
+    margin-right: 0.875rem;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+.admin-sidebar-link:hover {
+    background-color: var(--bg-soft);
+    color: var(--primary);
+    transform: translateX(2px);
+}
+
+.admin-sidebar-link:hover i {
+    color: var(--primary);
+}
+
+.admin-sidebar-link-active {
+    background: linear-gradient(90deg, var(--bg-soft-primary) 0%, rgba(255, 255, 255, 0) 100%);
+    color: var(--primary);
+    font-weight: 700;
+    border-left: 3px solid var(--primary);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    /* Only round right side */
+    box-shadow: none;
+}
+
+.admin-sidebar-link-active i {
+    color: var(--primary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .admin-sidebar-container {
+        transform: translateX(-100%);
+    }
+
+    .admin-sidebar-container.open {
+        transform: translateX(0);
+    }
+}

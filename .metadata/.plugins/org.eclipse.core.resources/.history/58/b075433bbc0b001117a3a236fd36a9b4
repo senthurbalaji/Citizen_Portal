@@ -1,0 +1,95 @@
+package com.citizen.auth_service.service.impl;
+
+import com.citizen.auth_service.dto.*;
+import com.citizen.auth_service.entity.Role;
+import com.citizen.auth_service.entity.User;
+import com.citizen.auth_service.utils.*;
+import com.citizen.auth_service.repository.UserRepository;
+import com.citizen.auth_service.service.AuthService;
+import com.citizen.auth_service.config.JwtUtil;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class AuthServiceImpl implements AuthService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
+
+    // 🔹 REGISTER
+    @Override
+    public AuthResponse register(SignupRequest request) {
+
+        // Check if email already exists
+        if (userRepository.existsByEmail(request.getEmail())) {
+            throw new UserAlreadyExistsException("Email already registered");
+        }
+
+        // Check if Aadhaar already exists
+        if (userRepository.existsByAadhaarNumber(request.getAadhaarNumber())) {
+            throw new UserAlreadyExistsException("Aadhaar already registered");
+        }
+
+        // Create new user
+        User user = User.builder()
+                .name(request.getName())
+                .email(request.getEmail())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .aadhaarNumber(request.getAadhaarNumber())
+                .mobileNumber(request.getMobileNumber())
+                .address(request.getAddress())
+                .role(Role.CITIZEN)   // default role
+                .build();
+
+        userRepository.save(user);
+
+        // Generate JWT
+        String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+
+        return new AuthResponse(token, user.getRole().name());
+    }
+
+    // 🔹 LOGIN
+    @Override
+    public AuthResponse login(LoginRequest request) {
+
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        // Check password
+        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+            throw new InvalidCredentialsException("Invalid email or password");
+        }
+
+        // Generate JWT
+        String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+
+        return new AuthResponse(token, user.getRole().name());
+    }
+    
+    @Override
+    public void changePassword(ChangePasswordRequest request) {
+
+        // 🔥 Get logged-in email from JWT
+        String email = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        if (!passwordEncoder.matches(request.getOldPassword(), user.getPassword())) {
+            throw new InvalidCredentialsException("Old password is incorrect");
+        }
+
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
+    }
+
+}

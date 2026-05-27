@@ -1,0 +1,36 @@
+package Part2;
+
+import java.util.Scanner;
+
+public class Ques1 {
+	public static void main(String[] arg) {
+		Scanner sc=new Scanner(System.in);
+		int N=sc.nextInt();
+		int A[]=new int[N];
+		for(int i=0;i<N;i++) {
+			A[i]=sc.nextInt();
+		}
+		int q=sc.nextInt();
+		int[][] Query=new int[4][q];
+		for(int i=0;i<q;i++) {
+			for(int j=0;j<4;i++) {
+				Query[i][j]=sc.nextInt();
+			}
+		}
+		for(int i=0;i<q;i++) {
+			int l=Query[i][0];
+			int r=Query[i][1];
+			int x=Query[i][2];
+			int y=Query[i][3];
+			int j=0;
+			while(l<=r) {
+				A[l]=x+(j*y);
+				l++;
+				j++;
+			}
+		}
+		for(int i=0;i<N;i++) {
+			System.out.println(A[i]);
+		}
+	}
+}

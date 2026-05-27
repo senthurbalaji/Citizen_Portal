@@ -1,0 +1,126 @@
+.staff-action-container {
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.staff-action-header {
+    margin-bottom: 25px;
+}
+
+.staff-action-title-text {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.staff-action-subtitle {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.staff-action-main-card {
+    background: white;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.staff-action-case-banner {
+    background: #f8f9fa;
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.staff-action-case-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.staff-action-case-id {
+    margin: 0;
+    font-weight: 700;
+    color: #212529;
+}
+
+.staff-action-status-badge {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.staff-action-section {
+    padding: 25px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.staff-action-section:last-child {
+    border-bottom: none;
+}
+
+.staff-action-section-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #adb5bd;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.staff-action-issue-box {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    color: #495057;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.staff-action-proof-img-wrapper {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.staff-action-footer {
+    padding: 20px 25px;
+    background-color: #f8f9fa;
+}
+
+.staff-action-submit-btn {
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.staff-action-submit-btn:hover {
+    background-color: #e9ecef;
+    color: #212529;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

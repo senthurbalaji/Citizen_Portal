@@ -1,0 +1,139 @@
+/* Admin Profile Styles - Admin Theme */
+.admin-profile-container {
+    padding: 0;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.admin-profile-header {
+    margin-bottom: 2.5rem;
+}
+
+.admin-profile-title {
+    font-weight: 800;
+    color: var(--admin-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.admin-profile-subtitle {
+    color: var(--admin-text-muted);
+    font-weight: 500;
+}
+
+.admin-profile-card,
+.admin-profile-details-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: 1px solid var(--admin-border);
+    box-shadow: var(--admin-shadow-sm);
+    text-align: center;
+    height: 100%;
+}
+
+.admin-profile-details-card {
+    text-align: left;
+}
+
+.admin-profile-icon-wrapper {
+    width: 100px;
+    height: 100px;
+    background: var(--admin-primary-soft);
+    color: var(--admin-primary);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 3rem;
+}
+
+.admin-profile-name {
+    font-weight: 800;
+    color: var(--admin-dark);
+    margin-bottom: 0.25rem;
+}
+
+.admin-profile-credentials {
+    color: var(--admin-text-muted);
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.admin-profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.admin-profile-btn-audit,
+.admin-profile-btn-logout {
+    padding: 0.875rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    transition: all 0.2s ease;
+    border: none;
+    width: 100%;
+}
+
+.admin-profile-btn-audit {
+    background-color: var(--admin-light);
+    color: var(--admin-dark);
+    border: 1px solid var(--admin-border);
+}
+
+.admin-profile-btn-audit:hover {
+    background-color: white;
+    border-color: var(--admin-primary);
+    color: var(--admin-primary);
+}
+
+.admin-profile-btn-logout {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.admin-profile-btn-logout:hover {
+    background-color: #fecaca;
+    color: #b91c1c;
+}
+
+.admin-profile-card-title {
+    font-weight: 800;
+    color: var(--admin-dark);
+    margin-bottom: 2rem;
+    font-size: 1.125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.text-accent {
+    color: var(--admin-primary) !important;
+}
+
+.admin-profile-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--admin-text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-profile-value {
+    font-weight: 700;
+    color: var(--admin-dark);
+    font-size: 1rem;
+}
+
+@media (max-width: 992px) {
+
+    .admin-profile-card,
+    .admin-profile-details-card {
+        padding: 1.5rem;
+    }
+}

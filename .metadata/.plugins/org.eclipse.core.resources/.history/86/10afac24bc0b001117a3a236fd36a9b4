@@ -1,0 +1,5 @@
+package com.citizen.auth_service.dto;
+
+public class ForgotPasswordRequest {
+
+}

@@ -1,0 +1,42 @@
+package Part1;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
+
+public class Ques1 {
+
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		int n=sc.nextInt();
+		int t=sc.nextInt();
+		int dish[]=new int[n];
+		for(int i=0;i<n;i++) {
+			dish[i]=sc.nextInt();
+		}
+		int tdish[]=new int[n];
+		for(int i=0;i<n;i++) {
+			tdish[i]=sc.nextInt();
+		}
+		ArrayList<Integer> list = new ArrayList<>();
+		for(int i=0;i<n;i++) {
+			int ti=0;
+			while(ti>=0) {
+				int a=dish[i]-(tdish[i]*ti);
+				ti++;
+				if(a>0) {
+					list.add(a);
+				}else {
+					break;
+				}
+			}
+		}
+		list.sort(Collections.reverseOrder());
+		int sum=0;
+		for(int i=0;i<t;i++) {
+			sum+=list.get(i);
+		}
+		System.out.println(sum);
+	}
+
+}

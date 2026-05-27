@@ -1,0 +1,216 @@
+/* ============================================================
+   Citizen Alerts — Premium CSS
+   ============================================================ */
+
+.citizen-alerts-container {
+    max-width: 900px;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.citizen-alerts-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.citizen-alerts-header-icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: #DBEAFE;
+    color: #1D4ED8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14px;
+    flex-shrink: 0;
+}
+
+.citizen-alerts-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0D1B3E;
+    margin-bottom: 2px;
+}
+
+.citizen-alerts-subtitle {
+    color: #64748B;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* ── Filter bar ──────────────────────────────────────────── */
+.citizen-alerts-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.citizen-alerts-filter-btn {
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: all 0.18s;
+}
+
+.citizen-alerts-filter-btn.active {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    transform: translateY(-1px);
+}
+
+/* ── Alert Cards ─────────────────────────────────────────── */
+.citizen-alert-card {
+    border-radius: 16px !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+    overflow: hidden;
+    padding: 0 !important;
+}
+
+.citizen-alert-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Left accent bar per type */
+.citizen-alert-card.danger {
+    border-left: 4px solid #EF4444 !important;
+}
+
+.citizen-alert-card.warning {
+    border-left: 4px solid #F59E0B !important;
+}
+
+.citizen-alert-card.info {
+    border-left: 4px solid #3B82F6 !important;
+}
+
+.citizen-alert-card.primary {
+    border-left: 4px solid #8B5CF6 !important;
+}
+
+.citizen-alert-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+}
+
+/* Icon wrapper */
+.citizen-alert-icon-wrapper {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.2rem;
+}
+
+.citizen-alert-icon-wrapper.danger {
+    background: #FEF2F2;
+    color: #EF4444;
+}
+
+.citizen-alert-icon-wrapper.warning {
+    background: #FFFBEB;
+    color: #F59E0B;
+}
+
+.citizen-alert-icon-wrapper.info {
+    background: #EFF6FF;
+    color: #3B82F6;
+}
+
+.citizen-alert-icon-wrapper.primary {
+    background: #F5F3FF;
+    color: #8B5CF6;
+}
+
+/* Type labels */
+.citizen-alert-type-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0;
+}
+
+.citizen-alert-type-label.danger {
+    color: #EF4444;
+}
+
+.citizen-alert-type-label.warning {
+    color: #F59E0B;
+}
+
+.citizen-alert-type-label.info {
+    color: #3B82F6;
+}
+
+.citizen-alert-type-label.primary {
+    color: #8B5CF6;
+}
+
+.citizen-alert-time {
+    font-size: 0.72rem;
+    color: #94A3B8;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.citizen-alert-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0D1B3E;
+    margin: 4px 0 6px;
+}
+
+.citizen-alert-message {
+    font-size: 0.85rem;
+    color: #475569;
+    margin-bottom: 0;
+    line-height: 1.55;
+}
+
+.alert-action-btn {
+    border-radius: 50px !important;
+    font-weight: 700 !important;
+    font-size: 0.78rem !important;
+    padding: 5px 16px !important;
+}
+
+/* ── Empty State ─────────────────────────────────────────── */
+.citizen-alerts-empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: white;
+    border-radius: 20px;
+    border: 1px dashed #E2E8F0;
+}
+
+.citizen-alerts-empty-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #EFF6FF;
+    color: #93C5FD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.75rem;
+}
+
+.citizen-alerts-empty-title {
+    font-weight: 800;
+    color: #0D1B3E;
+    margin-bottom: 6px;
+}

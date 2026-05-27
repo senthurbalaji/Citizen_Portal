@@ -1,0 +1,333 @@
+/* My Complaints Styles - Clean & Modern */
+.citizen-mycomplaints-container {
+    padding: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.citizen-mycomplaints-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.citizen-mycomplaints-header-icon {
+    width: 56px;
+    height: 56px;
+    background-color: var(--accent-subtle);
+    color: var(--accent);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+}
+
+.citizen-mycomplaints-title {
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+}
+
+.citizen-mycomplaints-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 0;
+    font-size: 1rem;
+}
+
+.citizen-mycomplaints-raise-btn {
+    font-weight: 700;
+    padding: 0.85rem 1.75rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--accent);
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.citizen-mycomplaints-raise-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+    color: white;
+}
+
+.citizen-mycomplaints-table-card { border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); overflow: hidden; background: var(--card-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); }
+
+.citizen-mycomplaints-table th {
+    background-color: var(--bg-soft);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1.25rem 1.5rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.citizen-mycomplaints-table td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--text-main);
+}
+
+.citizen-mycomplaints-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.citizen-mycomplaints-table tbody tr:hover {
+    background-color: var(--bg-soft);
+}
+
+/* Specific Column Widths */
+.citizen-mycomplaints-table th:nth-child(1) {
+    width: 10%;
+}
+
+.citizen-mycomplaints-table th:nth-child(2) {
+    width: 40%;
+}
+
+.citizen-mycomplaints-table th:nth-child(3) {
+    width: 15%;
+}
+
+.citizen-mycomplaints-table th:nth-child(4) {
+    width: 20%;
+}
+
+.citizen-mycomplaints-table th:nth-child(5) {
+    width: 15%;
+}
+
+.citizen-mycomplaints-id {
+    font-weight: 700;
+    color: var(--text-muted);
+    font-family: monospace;
+    font-size: 0.95rem;
+}
+
+.citizen-mycomplaints-issue-title {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+    line-height: 1.4;
+    white-space: normal;
+    font-size: 0.95rem;
+}
+
+.citizen-mycomplaints-issue-location {
+    color: var(--text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.citizen-mycomplaints-category-label {
+    background-color: var(--bg-soft);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+}
+
+.citizen-mycomplaints-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* Status Badge Colors - Solid but soft */
+.badge-soft-success {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid transparent;
+}
+
+.badge-soft-warning {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid transparent;
+}
+
+.badge-soft-danger {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid transparent;
+}
+
+.badge-soft-primary {
+    background: #E0E7FF;
+    color: #3730A3;
+    border: 1px solid transparent;
+}
+
+.bg-secondary {
+    background: #F1F5F9;
+    color: #475569;
+}
+
+.citizen-mycomplaints-empty {
+    padding: 6rem 2rem;
+    text-align: center;
+}
+
+.citizen-mycomplaints-empty-icon {
+    width: 64px;
+    height: 64px;
+    background-color: var(--bg-soft);
+    color: var(--text-muted);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+}
+
+.citizen-mycomplaints-empty-title {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.citizen-mycomplaints-staff {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+    .citizen-mycomplaints-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .citizen-mycomplaints-raise-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Progress Timeline Stepper */
+.progress-stepper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 1.5rem;
+}
+
+.progress-stepper::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background-color: #e2e8f0;
+    z-index: 1;
+}
+
+.stepper-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+}
+
+.stepper-icon-circle {
+    position: absolute;
+    left: -32px;
+    top: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    color: #cbd5e1;
+    transition: all 0.3s ease;
+}
+
+.stepper-item.completed .stepper-icon-circle {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: #fff;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+.stepper-item.active .stepper-icon-circle {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+}
+
+.stepper-item.rejected .stepper-icon-circle {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #fff;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+.stepper-content {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.stepper-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 0.15rem;
+}
+
+.stepper-item.active .stepper-title {
+    color: #1e3a8a;
+}
+
+.stepper-item.completed .stepper-title {
+    color: #0f172a;
+}
+
+.stepper-desc {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.stepper-item.active .stepper-desc {
+    color: #64748b;
+}

@@ -1,0 +1,161 @@
+/* ============================================================
+   Citizen News Feed — Premium CSS
+   ============================================================ */
+
+.citizen-news-container {
+    max-width: 1100px;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.citizen-news-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.citizen-news-title-text {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0D1B3E;
+    margin-bottom: 2px;
+}
+
+.citizen-news-subtitle {
+    color: #64748B;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.citizen-news-search-group {
+    max-width: 260px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid #E2E8F0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.citizen-news-search-icon {
+    background: white;
+    border: none;
+    color: #94A3B8;
+    padding-left: 14px;
+}
+
+.citizen-news-search-input {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: white;
+    font-size: 0.875rem;
+    color: #0D1B3E;
+}
+
+.citizen-news-search-input:focus {
+    box-shadow: none !important;
+}
+
+/* ── News Card ────────────────────────────────────────────── */
+.citizen-news-card {
+    border-radius: 20px !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+    overflow: hidden;
+    transition: transform 0.22s, box-shadow 0.22s !important;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 !important;
+}
+
+.citizen-news-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 12px 30px rgba(13, 27, 62, 0.1) !important;
+}
+
+/* Image area */
+.citizen-news-img-wrapper {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    background-color: #E2E8F0;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.citizen-news-category-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(13, 27, 62, 0.75);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 50px;
+    backdrop-filter: blur(4px);
+}
+
+/* Body */
+.citizen-news-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.citizen-news-date {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+.citizen-news-item-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0D1B3E;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.citizen-news-desc {
+    font-size: 0.82rem;
+    color: #64748B;
+    line-height: 1.6;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.citizen-news-read-btn {
+    font-weight: 700 !important;
+    font-size: 0.82rem !important;
+    color: #1D4ED8 !important;
+    padding: 0 !important;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.18s;
+    margin-top: auto;
+}
+
+.citizen-news-read-btn:hover {
+    gap: 8px !important;
+}

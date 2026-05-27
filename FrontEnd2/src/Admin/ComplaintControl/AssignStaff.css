@@ -1,0 +1,71 @@
+/* Assign Staff Styles */
+.admin-assignstaff-container {
+    padding: 0;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.admin-assignstaff-header {
+    margin-bottom: 2.5rem;
+}
+
+.admin-assignstaff-title {
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.admin-assignstaff-card { background: var(--card-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); padding: 2rem; border-radius: var(--radius-2xl); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+
+.admin-assignstaff-item { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; border: 1px solid var(--border); background-color: var(--bg-soft); backdrop-filter: blur(10px); border-radius: var(--radius-xl); margin-bottom: 1rem; transition: all 0.2s ease; }
+
+.admin-assignstaff-item:hover { background-color: var(--card-bg); border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.admin-assignstaff-avatar {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-assignstaff-name {
+    font-weight: 800;
+    color: var(--primary);
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 0.125rem;
+}
+
+.admin-assignstaff-dept {
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-assignstaff-workload {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.admin-assignstaff-btn {
+    font-weight: 800;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .admin-assignstaff-item { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem; border: 1px solid var(--border); background-color: var(--bg-soft); backdrop-filter: blur(10px); border-radius: var(--radius-xl); margin-bottom: 1rem; transition: all 0.2s ease; }
+
+    .admin-assignstaff-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,183 @@
+/* ============================================================
+   Citizen Topbar — Premium Redesign (GovTech Theme Sync)
+   ============================================================ */
+.ct-topbar {
+    height: 64px;
+    background: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.75rem;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ── Left ─────────────────────────────────────────────────── */
+.ct-left {
+    display: flex;
+    align-items: center;
+}
+
+.ct-greeting-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    color: #C2410C;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 50px;
+}
+
+.ct-sun-icon {
+    font-size: 0.9rem;
+    color: #F97316;
+}
+
+/* ── Right ────────────────────────────────────────────────── */
+.ct-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* New Report button */
+.ct-new-report-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 18px;
+    background: var(--primary);
+    color: var(--text-invert);
+    border: none;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ct-new-report-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--accent-subtle);
+}
+
+/* Bell */
+.ct-bell-wrap {
+    position: relative;
+    cursor: pointer;
+}
+
+.ct-bell-btn {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--sidebar-bg);
+    color: var(--text-muted);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ct-bell-btn:hover {
+    background: var(--bg-soft);
+    color: var(--primary);
+    border-color: var(--primary-light);
+}
+
+.ct-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--danger);
+    color: var(--text-invert);
+    font-size: 0.6rem;
+    font-weight: 800;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--sidebar-bg);
+}
+
+/* Profile button */
+.ct-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px 5px 14px;
+    background: var(--bg-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: right;
+}
+
+.ct-profile-btn:hover {
+    background: var(--bg-soft);
+    border-color: var(--primary-light);
+}
+
+.ct-profile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.ct-profile-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.ct-profile-city {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.ct-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: var(--text-invert);
+    font-size: 0.78rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .ct-greeting-pill {
+        display: none;
+    }
+
+    .ct-profile-text {
+        display: none;
+    }
+
+    .ct-new-report-btn {
+        padding: 8px 12px;
+    }
+}

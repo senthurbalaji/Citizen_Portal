@@ -1,0 +1,42 @@
+package com.citizen.auth_service.controller;
+
+import com.citizen.auth_service.dto.AuthResponse;
+import com.citizen.auth_service.dto.LoginRequest;
+import com.citizen.auth_service.dto.SignupRequest;
+import com.citizen.auth_service.service.AuthService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/auth")
+@RequiredArgsConstructor
+@CrossOrigin(origins = "*")  // Allow React frontend
+public class AuthController {
+
+    private final AuthService authService;
+
+    // 🔹 REGISTER
+    @PostMapping("/register")
+    public ResponseEntity<AuthResponse> register(
+            @RequestBody SignupRequest request) {
+
+        AuthResponse response = authService.register(request);
+        return ResponseEntity.ok(response);
+    }
+
+    // 🔹 LOGIN
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(
+            @RequestBody LoginRequest request) {
+
+        AuthResponse response = authService.login(request);
+        return ResponseEntity.ok(response);
+    }
+
+    // 🔹 TEST ENDPOINT (Optional)
+    @GetMapping("/test")
+    public ResponseEntity<String> test() {
+        return ResponseEntity.ok("Auth Service is running...");
+    }
+}

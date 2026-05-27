@@ -1,0 +1,194 @@
+/* ============================================================
+   Citizen Sidebar — Premium Redesign (GovTech Theme Sync)
+   ============================================================ */
+.cs-sidebar {
+    width: 240px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border-right: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+/* ── Brand ────────────────────────────────────────────────── */
+.cs-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cs-brand-logo {
+    width: 40px;
+    height: 40px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cs-brand-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+/* ── Section Label ────────────────────────────────────────── */
+.cs-section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    padding: 18px 20px 8px;
+    opacity: 0.8;
+}
+
+/* ── Nav ──────────────────────────────────────────────────── */
+.cs-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0 12px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.cs-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.cs-nav::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+.cs-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.cs-link:hover {
+    background: var(--bg-soft);
+    color: var(--primary);
+    transform: translateX(2px);
+}
+
+.cs-link:hover .cs-link-icon {
+    background: var(--bg-soft);
+    color: var(--primary);
+}
+
+.cs-link--active {
+    background: linear-gradient(90deg, var(--bg-soft-primary) 0%, rgba(255, 255, 255, 0) 100%) !important;
+    color: var(--primary) !important;
+    font-weight: 700 !important;
+    border-left: 3px solid var(--primary);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.cs-link--active .cs-link-icon {
+    background: var(--bg-soft-primary) !important;
+    color: var(--primary) !important;
+}
+
+.cs-link-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.cs-link-label {
+    flex: 1;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.cs-footer {
+    padding: 14px 12px 20px;
+    border-top: 1px solid var(--border);
+    background: transparent;
+}
+
+.cs-help-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.cs-help-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--bg-soft-primary);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.cs-help-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.cs-help-sub {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+}
+
+.cs-help-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: var(--border);
+    border-radius: 8px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.cs-help-btn:hover {
+    background: var(--primary);
+    color: #fff;
+}

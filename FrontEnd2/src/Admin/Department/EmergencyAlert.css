@@ -1,0 +1,19 @@
+/* Emergency Alert - scoped styles for red-themed danger feedback */
+
+/* Custom scrollbar for feed */
+[class*="admin-emergencyalert-feed"],
+.dashboard-content-card>div[style*="overflow"] {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(239, 68, 68, 0.3) transparent;
+}
+
+[class*="admin-emergencyalert-feed"]::-webkit-scrollbar,
+.dashboard-content-card>div[style*="overflow"]::-webkit-scrollbar {
+    width: 5px;
+}
+
+[class*="admin-emergencyalert-feed"]::-webkit-scrollbar-thumb,
+.dashboard-content-card>div[style*="overflow"]::-webkit-scrollbar-thumb {
+    background-color: rgba(239, 68, 68, 0.3);
+    border-radius: 10px;
+}

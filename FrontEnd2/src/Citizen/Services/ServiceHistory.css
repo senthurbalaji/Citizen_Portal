@@ -1,0 +1,440 @@
+/* =========================================
+   Service History — Premium Redesign
+   ========================================= */
+
+/* --- Color tokens for status styles --- */
+:root {
+    --sh-primary-bg: #EFF6FF;
+    --sh-primary-text: #1D4ED8;
+    --sh-primary-border: #BFDBFE;
+
+    --sh-success-bg: #F0FDF4;
+    --sh-success-text: #15803D;
+    --sh-success-border: #BBF7D0;
+
+    --sh-info-bg: #ECFEFF;
+    --sh-info-text: #0E7490;
+    --sh-info-border: #A5F3FC;
+
+    --sh-warning-bg: #FFFBEB;
+    --sh-warning-text: #B45309;
+    --sh-warning-border: #FDE68A;
+}
+
+/* ── Page Header ─────────────────────────── */
+.sh-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: white;
+    color: var(--primary);
+    border: 1.5px solid rgba(13, 110, 253, 0.2);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.sh-back-btn:hover {
+    background: rgba(13, 110, 253, 0.05);
+    border-color: rgba(13, 110, 253, 0.4);
+    color: #0a58ca;
+    transform: translateY(-2px);
+}
+
+/* ── KPI Cards ───────────────────────────── */
+.sh-kpi-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border-radius: 16px; background: var(--card-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+
+.sh-kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.sh-kpi-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.sh-kpi-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--primary);
+}
+
+.sh-kpi-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* KPI Color Variants */
+.sh-kpi-primary .sh-kpi-icon {
+    background: var(--sh-primary-bg);
+    color: var(--sh-primary-text);
+}
+
+.sh-kpi-success .sh-kpi-icon {
+    background: var(--sh-success-bg);
+    color: var(--sh-success-text);
+}
+
+.sh-kpi-info .sh-kpi-icon {
+    background: var(--sh-info-bg);
+    color: var(--sh-info-text);
+}
+
+.sh-kpi-warning .sh-kpi-icon {
+    background: var(--sh-warning-bg);
+    color: var(--sh-warning-text);
+}
+
+/* ── Filter Bar ──────────────────────────── */
+.sh-filter-bar { background: var(--card-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--border); border-radius: 18px; padding: 1rem 1.25rem; box-shadow: var(--shadow-sm); }
+
+.sh-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sh-filter-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.sh-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1.5px solid var(--border);
+    background: white;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sh-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-subtle);
+}
+
+.sh-chip-active {
+    background: var(--accent) !important;
+    color: white !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 4px 10px rgba(33, 150, 243, 0.25);
+}
+
+.sh-select {
+    padding: 6px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-main);
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    outline: none;
+    min-width: 160px;
+}
+
+.sh-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.sh-filter-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+    margin: 0 4px;
+}
+
+.sh-count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--sh-primary-bg);
+    color: var(--sh-primary-text);
+    border: 1px solid var(--sh-primary-border);
+}
+
+/* ── Booking Cards ───────────────────────── */
+.sh-booking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sh-booking-card { background: var(--card-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); overflow: hidden; display: flex; transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s; }
+
+.sh-booking-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--blue-200);
+}
+
+/* Left colored accent bar */
+.sh-accent-bar {
+    width: 5px;
+    flex-shrink: 0;
+    border-radius: 0;
+}
+
+.sh-card-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Service icon + name */
+.sh-service-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 200px;
+    flex: 1;
+}
+
+.sh-service-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.sh-icon-primary {
+    background: var(--sh-primary-bg);
+    color: var(--sh-primary-text);
+}
+
+.sh-icon-success {
+    background: var(--sh-success-bg);
+    color: var(--sh-success-text);
+}
+
+.sh-icon-info {
+    background: var(--sh-info-bg);
+    color: var(--sh-info-text);
+}
+
+.sh-icon-warning {
+    background: var(--sh-warning-bg);
+    color: var(--sh-warning-text);
+}
+
+.sh-service-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.sh-booking-id {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-family: monospace;
+}
+
+/* Meta section */
+.sh-meta-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 160px;
+}
+
+.sh-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.sh-meta-icon {
+    color: var(--accent);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.sh-location-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 220px;
+}
+
+/* Right section */
+.sh-right-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.sh-payment-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.sh-amount {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.sh-payment-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--sh-success-text);
+}
+
+.sh-free-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--sh-success-text);
+    background: var(--sh-success-bg);
+    border: 1px solid var(--sh-success-border);
+    padding: 3px 10px;
+    border-radius: 50px;
+}
+
+.sh-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid;
+    white-space: nowrap;
+}
+
+.sh-assigned-tag {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ── Download Receipt Button ─────────────────── */
+.sh-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1.5px solid var(--sh-primary-border);
+    background: var(--sh-primary-bg);
+    color: var(--sh-primary-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+
+.sh-download-btn:hover:not(:disabled) {
+    background: var(--sh-primary-text);
+    color: white;
+    border-color: var(--sh-primary-text);
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    transform: translateY(-1px);
+}
+
+.sh-download-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+
+/* ── Empty State ─────────────────────────── */
+.sh-empty-state { text-align: center; padding: 5rem 1rem; background: var(--card-bg); backdrop-filter: blur(24px) saturate(180%); border-radius: 20px; border: 1px dashed var(--border); }
+
+.sh-empty-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--sh-primary-bg);
+    color: var(--sh-primary-text);
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* ── Responsive ──────────────────────────── */
+@media (max-width: 768px) {
+    .sh-card-body {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .sh-meta-section {
+        display: none;
+    }
+
+    .sh-service-section {
+        min-width: 150px;
+    }
+
+    .sh-right-section {
+        align-items: flex-start;
+    }
+
+    .sh-kpi-value {
+        font-size: 1.4rem;
+    }
+
+    .sh-kpi-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}

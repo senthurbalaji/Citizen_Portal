@@ -1,0 +1,33 @@
+package Part2;
+
+import java.util.Scanner;
+
+public class Ques1 {
+	public static void main(String[] arg) {
+		Scanner sc = new Scanner(System.in);
+		int N = sc.nextInt();
+		long A[] = new long[N];
+		for (int i = 0; i < N; i++) {
+			A[i] = sc.nextLong();
+		}
+		int q = sc.nextInt();
+		for (int i = 0; i < q; i++) {
+			int l = sc.n extInt();
+			int r = sc.nextInt();
+			long x = sc.nextLong();
+			long y = sc.nextLong();
+			int j = 0;
+			while (l <= r) {
+				A[l] = x + (j * y);
+				l++;
+				j++;
+			}
+		}
+		long mod = 1000000007;
+		long sum = 0;
+		for (int i = 0; i < N; i++) {
+			sum = (sum + A[i]) % mod;
+		}
+		System.out.println(sum);
+	}
+}

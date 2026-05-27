@@ -1,0 +1,133 @@
+.staff-complaints-container {
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.staff-complaints-header {
+    margin-bottom: 25px;
+}
+
+.staff-complaints-title-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.staff-complaints-title-text {
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.staff-complaints-count {
+    background-color: #e9ecef;
+    color: #495057;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.staff-complaints-subtitle {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.staff-complaints-main-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    background-color: white;
+}
+
+.staff-complaints-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+    padding: 15px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.staff-complaints-table td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+.staff-complaints-id-cell {
+    font-family: monospace;
+    font-weight: bold;
+    color: #0d6efd;
+}
+
+.staff-complaints-issue-detail {
+    font-weight: 500;
+    color: #212529;
+    margin-bottom: 4px;
+}
+
+.staff-complaints-geo-tag {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.staff-complaints-citizen-name {
+    font-weight: 500;
+}
+
+.staff-complaints-date {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.staff-complaints-status-pill {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.staff-complaints-status-pill.resolved {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.staff-complaints-status-pill.in-progress {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.staff-complaints-status-pill.pending {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.staff-complaints-action-btn {
+    font-weight: 500;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+
+.staff-complaints-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.2);
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

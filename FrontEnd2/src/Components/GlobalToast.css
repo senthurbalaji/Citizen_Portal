@@ -1,0 +1,94 @@
+/* Global Toast Styles - Native System Design */
+.global-toast-container {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-lg, 0.75rem);
+    background: #ffffff;
+    border: 1px solid var(--border, #e2e8f0);
+    border-left: 5px solid transparent;
+    box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 9999;
+    min-width: 320px;
+    color: var(--text-main, #0f172a);
+    font-family: 'Inter', system-ui, sans-serif;
+    animation: toastSpringDown 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.3s ease;
+}
+
+.toast-success {
+    border-left-color: #10b981;
+}
+
+.toast-danger {
+    border-left-color: #ef4444;
+    /* Matches var(--danger) */
+}
+
+.toast-warning {
+    border-left-color: #f59e0b;
+    /* Matches var(--warning) */
+}
+
+.toast-info {
+    border-left-color: #3b82f6;
+    /* Matches var(--info) / blue-500 */
+}
+
+.toast-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+/* Icon specific background mapping */
+.toast-success .toast-icon-wrapper {
+    background: #f0fdf4;
+    /* badge-soft-success */
+    color: #166534;
+}
+
+.toast-danger .toast-icon-wrapper {
+    background: #fef2f2;
+    /* badge-soft-danger */
+    color: #ef4444;
+}
+
+.toast-warning .toast-icon-wrapper {
+    background: #fffbeb;
+    /* badge-soft-warning */
+    color: #f59e0b;
+}
+
+.toast-info .toast-icon-wrapper {
+    background: #e3f2fd;
+    /* badge-soft-info */
+    color: #3b82f6;
+}
+
+.toast-message {
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+}
+
+@keyframes toastSpringDown {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -40px) scale(0.95);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}

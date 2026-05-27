@@ -1,0 +1,132 @@
+/* Spotlight Navbar Styles */
+.spotlight-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    padding-top: 0;
+}
+
+.spotlight-nav {
+    position: relative;
+    height: 3.25rem;
+    /* h-13 */
+    width: 700px;
+    max-width: 90vw;
+    border-radius: 9999px;
+    /* rounded-full */
+    transition: all 300ms;
+    overflow: hidden;
+    /* spotlight-nav-bg */
+    background-color: rgb(250, 250, 250);
+    /* glass-border */
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    /* spotlight-nav-shadow */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+    /* CSS Variables for Lighting - Defaults */
+    --spotlight-color: rgba(0, 0, 0, 0.08);
+    --ambience-color: rgba(0, 0, 0, 0.8);
+    --spotlight-x: 0px;
+    --ambience-x: 0px;
+}
+
+/* Dark Mode Overrides (if .dark class is present on a parent) */
+.dark .spotlight-nav {
+    background-color: rgb(10, 10, 10);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+    --spotlight-color: rgba(255, 255, 255, 0.15);
+    --ambience-color: rgba(255, 255, 255, 1);
+}
+
+.nav-list {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 100%;
+    width: 100%;
+    padding: 0 0.5rem;
+    gap: 0;
+    z-index: 10;
+    margin: 0;
+    list-style: none;
+}
+
+.nav-list-item {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 0.75rem 2.5rem;
+    /* px-7 py-3 */
+    font-size: 1rem;
+    /* text-base */
+    font-weight: 600;
+    /* font-semibold */
+    transition: color 200ms;
+    border-radius: 9999px;
+    text-decoration: none;
+    color: #737373;
+    /* text-neutral-500 */
+    outline: none;
+}
+
+.nav-link:hover {
+    color: #000;
+}
+
+.dark .nav-link {
+    color: #a3a3a3;
+    /* text-neutral-400 */
+}
+
+.dark .nav-link:hover {
+    color: #fff;
+}
+
+.nav-link.active {
+    color: #000;
+}
+
+.dark .nav-link.active {
+    color: #fff;
+}
+
+.nav-link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #a3a3a3;
+}
+
+/* Lighting Layers */
+.spotlight-layer {
+    pointer-events: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transition: opacity 300ms;
+}
+
+.ambience-layer {
+    pointer-events: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 2;
+}

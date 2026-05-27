@@ -1,0 +1,19 @@
+package com.citizen.auth_service.service;
+
+import com.citizen.auth_service.dto.LoginRequest;
+import com.citizen.auth_service.dto.SignupRequest;
+import com.citizen.auth_service.dto.AuthResponse;
+import com.citizen.auth_service.dto.ChangePasswordRequest;
+
+public interface AuthService {
+
+    AuthResponse register(SignupRequest request);
+
+    AuthResponse login(LoginRequest request);
+    
+    void changePassword(ChangePasswordRequest request);
+    
+    void forgotPassword(ForgotPasswordRequest request);
+
+
+}

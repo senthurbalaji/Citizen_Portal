@@ -1,0 +1,50 @@
+/* Admin Layout Premium Variables */
+.admin-layout-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--bg);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-main);
+}
+
+.admin-main-wrapper {
+    flex-grow: 1;
+    margin-left: 260px;
+    /* Sidebar width */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* Prevent flex overflow */
+}
+
+.admin-main-content {
+    flex: 1;
+    padding: 2rem;
+    margin-top: 70px;
+    /* Topbar height */
+    overflow-x: hidden;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1024px) {
+    .admin-main-wrapper {
+        margin-left: 0;
+    }
+
+    .admin-main-content {
+        padding: 1.5rem;
+    }
+}

@@ -1,0 +1,83 @@
+/* Creepy Button Styles */
+.creepy-btn {
+    position: relative;
+    min-width: 9em;
+    border-radius: 50px;
+    /* Changed to pill shape */
+    /* rounded-xl */
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    border: none;
+    padding: 0;
+    /* group is implicit in CSS nesting or not needed if we target directly */
+}
+
+.creepy-btn-eyes {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.375em;
+    right: 1.5em;
+    /* Adjusted right gap */
+    bottom: 0.5em;
+    /* Adjusted position */
+    height: 0.75em;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.creepy-btn-eye-white {
+    position: relative;
+    width: 0.75em;
+    background-color: white;
+    border-radius: 9999px;
+    /* rounded-full */
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    /* Added shadow for visibility */
+    /* height is animated inline, but we set a base here? No, inline style handles it. */
+}
+
+.creepy-btn-pupil {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.375em;
+    height: 0.375em;
+    background-color: black;
+    border-radius: 9999px;
+    /* rounded-full */
+}
+
+.creepy-btn-cover {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: 50px;
+    /* Changed to pill shape */
+    /* rounded-xl */
+    background-color: var(--primary, #2563eb);
+    /* blue-500 fallback */
+    color: white;
+    font-weight: 700;
+    /* font-bold */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.5rem;
+    /* Adjusted horizontal padding */
+    /* px-4 py-2 */
+    z-index: 10;
+}
+
+.creepy-btn-placeholder {
+    display: block;
+    opacity: 0;
+    padding: 0.5rem 1.5rem;
+    /* Adjusted horizontal padding */
+    /* px-4 py-2 */
+    font-weight: 700;
+    /* font-bold */
+}
