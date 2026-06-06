@@ -43,12 +43,12 @@ const CitizenProfile = () => {
   };
 
   // Quick stats
-  const myComplaints = complaints.filter(c =>
-    c.citizenName === currentUser?.name || c.citizenId === currentUser?.id?.toString()
-  );
-  const myBookings = (bookings || []).filter(b =>
-    b.citizenName === currentUser?.name || b.citizenPhone === currentUser?.mobileNumber
-  );
+  const myComplaints = currentUser
+    ? complaints.filter(c => c.citizenId?.toString() === currentUser.id?.toString() || c.citizenEmail === currentUser.email)
+    : [];
+  const myBookings = currentUser
+    ? (bookings || []).filter(b => b.citizenName === currentUser.name || b.citizenPhone === currentUser.mobileNumber)
+    : [];
   const resolved = myComplaints.filter(c => c.status === 'Resolved').length;
 
   const stats = [
@@ -133,7 +133,7 @@ const CitizenProfile = () => {
               <span>Service History</span>
               <i className="bi bi-chevron-right ms-auto"></i>
             </button>
-            <button className="cp-action-btn cp-action-btn--complaints" onClick={() => navigate('/citizen/complaints')}>
+            <button className="cp-action-btn cp-action-btn--complaints" onClick={() => navigate('/citizen/my-complaints')}>
               <i className="bi bi-megaphone-fill"></i>
               <span>My Complaints</span>
               <i className="bi bi-chevron-right ms-auto"></i>
