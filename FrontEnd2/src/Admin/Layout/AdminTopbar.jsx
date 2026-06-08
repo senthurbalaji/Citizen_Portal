@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useComplaints } from "../../context/ComplaintContext";
 import "./AdminTopbar.css";
@@ -24,7 +24,6 @@ const AdminTopbar = ({ toggleSidebar }) => {
   }, [complaints]);
 
   const handleBellClick = () => {
-    // Mark all current complaints as seen then navigate
     localStorage.setItem(LAST_SEEN_KEY, String(complaints.length));
     setNewComplaintCount(0);
     navigate("/admin/complaints");
@@ -36,87 +35,72 @@ const AdminTopbar = ({ toggleSidebar }) => {
   };
 
   return (
-    <header className="topbar-container">
-      <div className="topbar-content">
-        <div className="d-flex align-items-center gap-3">
-          <button
-            className="btn d-lg-none p-0 border-0 text-dark"
-            onClick={toggleSidebar}
-            style={{ fontSize: '1.5rem' }}
-          >
-            <i className="bi bi-list"></i>
-          </button>
+    <header className="at-topbar">
+      {/* Left: greeting / breadcrumb pill */}
+      <div className="at-left">
+        <button
+          className="btn d-lg-none p-0 border-0 text-dark me-3"
+          onClick={toggleSidebar}
+          style={{ fontSize: '1.5rem', display: 'flex', alignItems: 'center' }}
+        >
+          <i className="bi bi-list"></i>
+        </button>
+        <div className="at-greeting-pill" title="Admin Control Dashboard">
+          <i className="bi bi-shield-fill-check at-sun-icon" style={{ color: 'var(--primary)' }}></i>
+          <span>Overview • System Administration</span>
+        </div>
+      </div>
 
-          <div className="topbar-title-section" onClick={() => navigate("/admin/dashboard")} style={{ cursor: 'pointer' }}>
-            <h5 className="topbar-title">Overview</h5>
-            <small className="topbar-subtitle">System Administration</small>
-          </div>
+      {/* Right: actions */}
+      <div className="at-right">
+        {/* Notification bell */}
+        <div className="at-bell-wrap" onClick={handleBellClick}>
+          <button className="at-bell-btn">
+            <i className="bi bi-bell-fill"></i>
+          </button>
+          {newComplaintCount > 0 && (
+            <span className="at-badge">{newComplaintCount > 99 ? '99+' : newComplaintCount}</span>
+          )}
         </div>
 
-        <div className="topbar-actions">
-          {/* Notification Bell */}
-          <div
-            className="topbar-icon-btn me-2"
-            onClick={handleBellClick}
-            title={newComplaintCount > 0 ? `${newComplaintCount} new complaint${newComplaintCount > 1 ? 's' : ''}` : 'No new complaints'}
-            style={{ cursor: 'pointer' }}
+        {/* Profile Dropdown */}
+        <div className="dropdown">
+          <button
+            className="at-profile-btn d-flex align-items-center"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            style={{ border: '1.5px solid var(--border)', background: 'var(--bg-soft)', borderRadius: '12px' }}
           >
-            <i className="bi bi-bell"></i>
-            {newComplaintCount > 0 && (
-              <span className="topbar-notif-badge">{newComplaintCount > 99 ? '99+' : newComplaintCount}</span>
-            )}
-          </div>
+            <div className="at-profile-text d-none d-md-flex" style={{ marginRight: '10px' }}>
+              <span className="at-profile-name">{userDisplayName}</span>
+              <span className="at-profile-city">Super User</span>
+            </div>
+            <div className="at-avatar">{userInitials}</div>
+            <i className="bi bi-chevron-down ms-2 small opacity-50" style={{ fontSize: '0.75rem' }}></i>
+          </button>
 
-          {/* Profile Dropdown */}
-          <div className="dropdown">
-            <button
-              className="topbar-profile-trigger"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-              onClick={() => navigate("/admin/profile")}
-            >
-              <div className="topbar-avatar-circle">
-                {userInitials}
-              </div>
-              <div className="topbar-user-info d-none d-md-block">
-                <span className="topbar-user-name">{userDisplayName}</span>
-                <span className="topbar-user-role">Super User</span>
-              </div>
-              <i className="bi bi-chevron-down ms-2 small opacity-50"></i>
-            </button>
-
-            <ul className="dropdown-menu dropdown-menu-end topbar-dropdown-menu animate-slide-up">
-              <li className="px-3 py-2 border-bottom mb-2">
-                <div className="fw-bold small">{userDisplayName}</div>
-                <div className="text-muted extra-small">{currentUser?.email || 'admin@cityzen.gov'}</div>
-              </li>
-              <li>
-                <button
-                  className="dropdown-item"
-                  onClick={() => navigate("/admin/profile")}
-                >
-                  <i className="bi bi-person me-2"></i> My Profile
-                </button>
-              </li>
-              <li>
-                <button
-                  className="dropdown-item"
-                  onClick={() => navigate("/admin/settings")}
-                >
-                  <i className="bi bi-gear me-2"></i> Settings
-                </button>
-              </li>
-              <li><hr className="dropdown-divider" /></li>
-              <li>
-                <button
-                  className="dropdown-item text-danger"
-                  onClick={handleLogout}
-                >
-                  <i className="bi bi-box-arrow-right me-2"></i> Logout
-                </button>
-              </li>
-            </ul>
-          </div>
+          <ul className="dropdown-menu dropdown-menu-end at-dropdown-menu animate-slide-up">
+            <li className="px-3 py-2 border-bottom mb-2">
+              <div className="fw-bold small">{userDisplayName}</div>
+              <div className="text-muted extra-small" style={{ fontSize: '0.7rem' }}>{currentUser?.email || 'admin@cityzen.gov'}</div>
+            </li>
+            <li>
+              <button className="dropdown-item" onClick={() => navigate('/admin/profile')}>
+                <i className="bi bi-person me-2"></i> My Profile
+              </button>
+            </li>
+            <li>
+              <button className="dropdown-item" onClick={() => navigate('/admin/complaints')}>
+                <i className="bi bi-inbox-fill me-2"></i> Complaints Control
+              </button>
+            </li>
+            <li><hr className="dropdown-divider" /></li>
+            <li>
+              <button className="dropdown-item text-danger" onClick={handleLogout}>
+                <i className="bi bi-box-arrow-right me-2"></i> Sign Out
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
     </header>

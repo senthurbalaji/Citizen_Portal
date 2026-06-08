@@ -1,5 +1,5 @@
 /* ============================================================
-   Citizen Layout — Updated for new sidebar width (240px)
+   Citizen Layout — Standardized Premium Design
    ============================================================ */
 .citizen-layout-container {
     display: flex;
@@ -8,22 +8,38 @@
 }
 
 .citizen-main-wrapper {
-    margin-left: 240px;
+    margin-left: 260px; /* Standardised sidebar width */
     flex: 1;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     min-width: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .citizen-main-content {
     flex: 1;
-    padding: 2rem 2rem 3rem;
+    padding: 2rem;
     overflow-y: auto;
+    animation: fadeIn 0.5s ease-out;
 }
 
-@media (max-width: 768px) {
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1024px) {
     .citizen-main-wrapper {
         margin-left: 0;
+    }
+    .citizen-main-content {
+        padding: 1.5rem;
     }
 }

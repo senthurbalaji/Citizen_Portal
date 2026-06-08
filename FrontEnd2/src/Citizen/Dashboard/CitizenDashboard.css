@@ -37,7 +37,10 @@
 .cdb-banner-name {
     font-size: 1.8rem;
     font-weight: 900;
-    color: #fff;
+    color: #ffffff !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: #ffffff !important;
     margin-bottom: 6px;
 }
 
@@ -359,4 +362,75 @@
     .cdb-updates-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* ── Recent Reports List ──────────────────────────────────── */
+.cdb-reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cdb-report-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cdb-report-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: var(--shadow-sm), 0 4px 15px rgba(37, 99, 235, 0.1);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.cdb-report-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.cdb-report-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cdb-report-desc {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+
+.cdb-report-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.cdb-meta-dot {
+    opacity: 0.5;
+}
+
+.cdb-report-status-wrap {
+    flex-shrink: 0;
 }

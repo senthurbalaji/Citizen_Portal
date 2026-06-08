@@ -77,7 +77,7 @@ const RaiseComplaint = () => {
   };
 
   return (
-    <div className="ri-page">
+    <div className="container-fluid ri-page animate-fade-in">
 
       {/* ── Header ─────────────────────────────────────── */}
       <div className="ri-header">
@@ -94,10 +94,10 @@ const RaiseComplaint = () => {
         </Link>
       </div>
 
-      <div className="ri-grid">
+      <form onSubmit={handleSubmit}>
+        <div className="ri-grid">
 
-        {/* ══ LEFT: Form Card ═══════════════════════════════ */}
-        <form onSubmit={handleSubmit}>
+          {/* ══ LEFT: Form Card ═══════════════════════════════ */}
           <div className="ri-card">
 
             {/* Category */}
@@ -169,53 +169,53 @@ const RaiseComplaint = () => {
               <i className="bi bi-send-fill"></i> Submit Report
             </button>
           </div>
-        </form>
 
-        {/* ══ RIGHT: Upload + Tips ═══════════════════════════ */}
-        <div className="ri-side">
+          {/* ══ RIGHT: Upload + Tips ═══════════════════════════ */}
+          <div className="ri-side">
 
-          {/* Upload Card */}
-          <div className="ri-upload-card">
-            <label className="ri-label">
-              <i className="bi bi-camera-fill me-1"></i>Evidence Photo (Optional)
-            </label>
-            <div className={`ri-dropzone ${formData.image ? "filled" : ""}`}>
-              <input type="file" accept="image/*" className="ri-dropzone-input" onChange={handleImageChange} />
-              {formData.image ? (
-                <div>
-                  <div className="ri-preview-wrap">
-                    <img src={formData.image} alt="Preview" className="ri-preview-img" />
+            {/* Upload Card */}
+            <div className="ri-upload-card">
+              <label className="ri-label">
+                <i className="bi bi-camera-fill me-1"></i>Evidence Photo (Optional)
+              </label>
+              <div className={`ri-dropzone ${formData.image ? "filled" : ""}`}>
+                <input type="file" accept="image/*" className="ri-dropzone-input" onChange={handleImageChange} />
+                {formData.image ? (
+                  <div>
+                    <div className="ri-preview-wrap">
+                      <img src={formData.image} alt="Preview" className="ri-preview-img" />
+                    </div>
+                    <div className="ri-preview-badge">
+                      <i className="bi bi-check-circle-fill"></i> Photo attached
+                    </div>
+                    <span className="ri-preview-change">Click to replace</span>
                   </div>
-                  <div className="ri-preview-badge">
-                    <i className="bi bi-check-circle-fill"></i> Photo attached
-                  </div>
-                  <span className="ri-preview-change">Click to replace</span>
-                </div>
-              ) : (
-                <>
-                  <i className="bi bi-cloud-arrow-up-fill ri-dropzone-icon"></i>
-                  <p className="ri-dropzone-title">Click or drag photo here</p>
-                  <p className="ri-dropzone-sub">JPG, PNG — Max 5 MB</p>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Tips Card */}
-          <div className="ri-tips-card">
-            <p className="ri-tips-title">Tips for a better report</p>
-            {TIPS.map((t, i) => (
-              <div key={i} className="ri-tip-row">
-                <div className="ri-tip-dot">
-                  <i className={`bi bi-${t.icon}`}></i>
-                </div>
-                <p className="ri-tip-text">{t.text}</p>
+                ) : (
+                  <>
+                    <i className="bi bi-cloud-arrow-up-fill ri-dropzone-icon"></i>
+                    <p className="ri-dropzone-title">Click or drag photo here</p>
+                    <p className="ri-dropzone-sub">JPG, PNG — Max 5 MB</p>
+                  </>
+                )}
               </div>
-            ))}
-          </div>
+            </div>
 
+            {/* Tips Card */}
+            <div className="ri-tips-card">
+              <p className="ri-tips-title">Tips for a better report</p>
+              {TIPS.map((t, i) => (
+                <div key={i} className="ri-tip-row">
+                  <div className="ri-tip-dot">
+                    <i className={`bi bi-${t.icon}`}></i>
+                  </div>
+                  <p className="ri-tip-text">{t.text}</p>
+                </div>
+              ))}
+            </div>
+
+          </div>
         </div>
-      </div>
+      </form>
     </div>
   );
 };

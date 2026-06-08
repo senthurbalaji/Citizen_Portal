@@ -1,12 +1,21 @@
-/* About Us Page Custom Styles */
-
 .about-page-container {
     min-height: 100vh;
-    padding: 120px 2rem 60px;
+    padding: 40px 1.5rem 60px;
     background-color: var(--bg, #f8fafc);
     font-family: 'Inter', sans-serif;
     position: relative;
     overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .about-page-container {
+        padding: 50px 2rem 60px;
+    }
+}
+
+.section-header {
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .about-page-container::before {

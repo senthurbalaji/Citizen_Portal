@@ -181,3 +181,35 @@
         padding: 8px 12px;
     }
 }
+
+/* ── Dropdown Menu Unification ───────────────────────────── */
+.ct-dropdown-menu {
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-lg) !important;
+    border-radius: 16px !important;
+    padding: 0.5rem !important;
+    min-width: 220px !important;
+    margin-top: 10px !important;
+    background: var(--sidebar-bg) !important;
+    backdrop-filter: blur(16px);
+}
+
+.ct-dropdown-menu .dropdown-item {
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+.ct-dropdown-menu .dropdown-item:hover {
+    background: var(--bg-soft) !important;
+    color: var(--primary) !important;
+    padding-left: 1.25rem;
+}

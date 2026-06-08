@@ -2,7 +2,7 @@
    Citizen Sidebar — Premium Redesign (GovTech Theme Sync)
    ============================================================ */
 .cs-sidebar {
-    width: 240px;
+    width: 260px;
     height: 100vh;
     background: var(--sidebar-bg);
     display: flex;
@@ -10,11 +10,20 @@
     position: fixed;
     left: 0;
     top: 0;
-    z-index: 100;
+    z-index: 1050;
     overflow: hidden;
     box-shadow: var(--shadow-sm);
     border-right: 1px solid var(--border);
-    transition: all 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 1024px) {
+    .cs-sidebar {
+        transform: translateX(-100%);
+    }
+    .cs-sidebar.cs-sidebar--open {
+        transform: translateX(0);
+    }
 }
 
 /* ── Brand ────────────────────────────────────────────────── */

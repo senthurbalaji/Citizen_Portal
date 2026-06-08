@@ -38,7 +38,10 @@
 
 .staff-dashboard-welcome-title {
     font-weight: 800;
-    color: white;
+    color: #ffffff !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: #ffffff !important;
     margin-bottom: 0.5rem;
     letter-spacing: -0.02em;
     font-size: 2rem;

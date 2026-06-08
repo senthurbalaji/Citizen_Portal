@@ -241,3 +241,10 @@
 .score-icon {
     color: var(--warning);
 }
+
+.dashboard-banner-title {
+    color: #ffffff !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: #ffffff !important;
+}

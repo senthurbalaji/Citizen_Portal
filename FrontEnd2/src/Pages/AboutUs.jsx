@@ -10,7 +10,7 @@ const AboutUs = () => {
     return (
         <div className="about-page-container">
             <div className="section-header text-center mb-5 animate-slide-up" style={{ position: 'relative', zIndex: 2 }}>
-                <div className="logo-box mb-4 justify-content-center">
+                <div className="logo-box mb-4 d-flex justify-content-center">
                     <Logo className="logo-img" style={{ height: '60px', width: '60px' }} />
                 </div>
                 <h2 className="fw-extrabold text-slate-900" style={{ fontFamily: 'Plus Jakarta Sans', fontSize: '2.5rem', fontWeight: 800, letterSpacing: '-1px' }}>About CityZen</h2>

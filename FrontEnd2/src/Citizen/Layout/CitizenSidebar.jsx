@@ -11,11 +11,17 @@ const NAV_ITEMS = [
   { to: "/citizen/profile", icon: "person-circle", label: "My Profile" },
 ];
 
-const CitizenSidebar = () => {
+const CitizenSidebar = ({ isOpen, toggleSidebar }) => {
   const navigate = useNavigate();
 
+  const closeSidebarOnMobile = () => {
+    if (window.innerWidth < 1024) {
+      toggleSidebar();
+    }
+  };
+
   return (
-    <aside className="cs-sidebar">
+    <aside className={`cs-sidebar ${isOpen ? 'cs-sidebar--open' : ''}`}>
       {/* Brand */}
       <div className="cs-brand">
         <div className="cs-brand-logo">
@@ -34,6 +40,7 @@ const CitizenSidebar = () => {
             key={to}
             to={to}
             className={({ isActive }) => `cs-link${isActive ? ' cs-link--active' : ''}`}
+            onClick={closeSidebarOnMobile}
           >
             <span className="cs-link-icon">
               <i className={`bi bi-${icon}`}></i>
@@ -51,7 +58,7 @@ const CitizenSidebar = () => {
             <div className="cs-help-title">Need Help?</div>
             <div className="cs-help-sub">Our team is ready to assist</div>
           </div>
-          <button className="cs-help-btn" onClick={() => navigate('/about-us')}>
+          <button className="cs-help-btn" onClick={() => { navigate('/about-us'); closeSidebarOnMobile(); }}>
             <i className="bi bi-arrow-right"></i>
           </button>
         </div>

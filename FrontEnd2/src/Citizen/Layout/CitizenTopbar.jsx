@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useComplaints } from "../../context/ComplaintContext";
 import "./CitizenTopbar.css";
 
-const CitizenTopbar = () => {
+const CitizenTopbar = ({ toggleSidebar }) => {
   const navigate = useNavigate();
   const { alerts, readAlerts, currentUser } = useComplaints();
   const [weatherData, setWeatherData] = useState(null);
@@ -42,6 +42,11 @@ const CitizenTopbar = () => {
     }
   }, []);
 
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate("/WelcomeLogin");
+  };
+
   const unreadCount = alerts.filter(a => !readAlerts.includes(a.id)).length;
   const displayName = currentUser?.name || "Citizen";
   const userCity = currentUser?.city || "Registered Citizen";
@@ -52,6 +57,13 @@ const CitizenTopbar = () => {
     <header className="ct-topbar">
       {/* Left: greeting */}
       <div className="ct-left">
+        <button
+          className="btn d-lg-none p-0 border-0 text-dark me-3"
+          onClick={toggleSidebar}
+          style={{ fontSize: '1.5rem', display: 'flex', alignItems: 'center' }}
+        >
+          <i className="bi bi-list"></i>
+        </button>
         <div className="ct-greeting-pill" title={today}>
           <i className={`bi bi-${weatherData && weatherData.temp < 25 ? 'cloud-sun-fill' : 'sun-fill'} ct-sun-icon`}></i>
           <span>
@@ -79,14 +91,45 @@ const CitizenTopbar = () => {
           )}
         </div>
 
-        {/* Profile */}
-        <button className="ct-profile-btn" onClick={() => navigate('/citizen/profile')}>
-          <div className="ct-profile-text">
-            <span className="ct-profile-name">{displayName}</span>
-            <span className="ct-profile-city">{userCity}</span>
-          </div>
-          <div className="ct-avatar">{initials}</div>
-        </button>
+        {/* Profile Dropdown */}
+        <div className="dropdown">
+          <button
+            className="ct-profile-btn d-flex align-items-center"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            style={{ border: '1.5px solid var(--border)', background: 'var(--bg-soft)', borderRadius: '12px' }}
+          >
+            <div className="ct-profile-text d-none d-md-flex" style={{ marginRight: '10px' }}>
+              <span className="ct-profile-name">{displayName}</span>
+              <span className="ct-profile-city">{userCity}</span>
+            </div>
+            <div className="ct-avatar">{initials}</div>
+            <i className="bi bi-chevron-down ms-2 small opacity-50" style={{ fontSize: '0.75rem' }}></i>
+          </button>
+
+          <ul className="dropdown-menu dropdown-menu-end ct-dropdown-menu animate-slide-up">
+            <li className="px-3 py-2 border-bottom mb-2">
+              <div className="fw-bold small">{displayName}</div>
+              <div className="text-muted extra-small" style={{ fontSize: '0.7rem' }}>{currentUser?.email || 'citizen@cityzen.gov'}</div>
+            </li>
+            <li>
+              <button className="dropdown-item" onClick={() => navigate('/citizen/profile')}>
+                <i className="bi bi-person me-2"></i> My Profile
+              </button>
+            </li>
+            <li>
+              <button className="dropdown-item" onClick={() => navigate('/citizen/my-complaints')}>
+                <i className="bi bi-megaphone me-2"></i> My Complaints
+              </button>
+            </li>
+            <li><hr className="dropdown-divider" /></li>
+            <li>
+              <button className="dropdown-item text-danger" onClick={handleLogout}>
+                <i className="bi bi-box-arrow-right me-2"></i> Sign Out
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
     </header>
   );

@@ -1,5 +1,4 @@
 import { NavLink } from "react-router-dom";
-import logo from "../../assets/logo/cityzen-logo.png";
 import Logo from "../../Components/Logo";
 import "./AdminSidebar.css";
 
@@ -11,102 +10,130 @@ const AdminSidebar = ({ isOpen, toggleSidebar }) => {
   };
 
   return (
-    <aside className={`sidebar-container ${isOpen ? 'open' : ''}`}>
+    <aside className={`ad-sidebar ${isOpen ? 'ad-sidebar--open' : ''}`}>
       {/* Logo Section */}
-      <div className="sidebar-header">
-        <Logo className="sidebar-logo" style={{ width: '32px', height: '32px' }} />
-        <span className="sidebar-brand">CityZen Admin</span>
+      <div className="ad-brand">
+        <div className="ad-brand-logo">
+          <Logo style={{ width: '28px', height: '28px' }} />
+        </div>
+        <span className="ad-brand-name">CityZen Admin</span>
       </div>
 
-      <div className="sidebar-nav">
+      <div className="ad-section-label">Main Menu</div>
+
+      <nav className="ad-nav">
         {/* Dashboard */}
         <NavLink
           to="/admin/dashboard"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-grid-1x2-fill"></i> Dashboard
+          <span className="ad-link-icon"><i className="bi bi-grid-1x2-fill"></i></span>
+          <span className="ad-link-label">Dashboard</span>
         </NavLink>
 
         {/* User Management */}
-        <div className="sidebar-section-title">People</div>
+        <div className="ad-section-label">People</div>
         <NavLink
           to="/admin/users/staff"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-people-fill"></i> Manage Staff
+          <span className="ad-link-icon"><i className="bi bi-people-fill"></i></span>
+          <span className="ad-link-label">Manage Staff</span>
         </NavLink>
         <NavLink
           to="/admin/users/citizens"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-person-badge-fill"></i> Citizens
+          <span className="ad-link-icon"><i className="bi bi-person-badge-fill"></i></span>
+          <span className="ad-link-label">Citizens</span>
         </NavLink>
 
         {/* Reports */}
-        <div className="sidebar-section-title">Operations</div>
+        <div className="ad-section-label">Operations</div>
         <NavLink
           to="/admin/complaints"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-inbox-fill"></i> Complaints
+          <span className="ad-link-icon"><i className="bi bi-inbox-fill"></i></span>
+          <span className="ad-link-label">Complaints</span>
         </NavLink>
 
         {/* Services */}
-        <div className="sidebar-section-title">Services</div>
+        <div className="ad-section-label">Services</div>
         <NavLink
           to="/admin/services/bookings"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-bag-check-fill"></i> Utility Bookings
+          <span className="ad-link-icon"><i className="bi bi-bag-check-fill"></i></span>
+          <span className="ad-link-label">Utility Bookings</span>
         </NavLink>
 
         {/* Departments */}
-        <div className="sidebar-section-title">Infrastructure</div>
+        <div className="ad-section-label">Infrastructure</div>
         <NavLink
           to="/admin/department/emergency"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-cone-striped"></i> Emergency Alerts
+          <span className="ad-link-icon"><i className="bi bi-cone-striped"></i></span>
+          <span className="ad-link-label">Emergency Alerts</span>
         </NavLink>
         <NavLink
           to="/admin/department/schedule"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-calendar-check-fill"></i> Scheduled Maintenance
+          <span className="ad-link-icon"><i className="bi bi-calendar-check-fill"></i></span>
+          <span className="ad-link-label">Scheduled Maintenance</span>
         </NavLink>
 
         {/* Communication */}
-        <div className="sidebar-section-title">Communication</div>
+        <div className="ad-section-label">Communication</div>
         <NavLink
           to="/admin/alerts/send"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-broadcast"></i> Broadcast Alerts
+          <span className="ad-link-icon"><i className="bi bi-broadcast"></i></span>
+          <span className="ad-link-label">Broadcast Alerts</span>
         </NavLink>
         <NavLink
           to="/admin/alerts/news"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-newspaper"></i> City News
+          <span className="ad-link-icon"><i className="bi bi-newspaper"></i></span>
+          <span className="ad-link-label">City News</span>
         </NavLink>
 
-        <div className="sidebar-section-title">Account</div>
+        <div className="ad-section-label">Account</div>
         <NavLink
           to="/admin/profile"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
+          className={({ isActive }) => `ad-link${isActive ? ' ad-link--active' : ''}`}
           onClick={closeSidebarOnMobile}
         >
-          <i className="bi bi-person-circle"></i> My Profile
+          <span className="ad-link-icon"><i className="bi bi-person-circle"></i></span>
+          <span className="ad-link-label">My Profile</span>
         </NavLink>
+      </nav>
+
+      {/* Footer System Node Status Card */}
+      <div className="ad-footer">
+        <div className="ad-status-card">
+          <div className="ad-status-icon"><i className="bi bi-cpu-fill"></i></div>
+          <div>
+            <div className="ad-status-title">System Node</div>
+            <div className="ad-status-badge online">
+              <span className="pulse-dot"></span>
+              All Nominal
+            </div>
+          </div>
+        </div>
       </div>
     </aside>
   );

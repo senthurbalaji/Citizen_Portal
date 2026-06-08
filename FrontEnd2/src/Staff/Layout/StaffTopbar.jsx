@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useComplaints } from "../../context/ComplaintContext";
-
 import "./StaffTopbar.css";
 
-const StaffTopbar = () => {
+const StaffTopbar = ({ toggleSidebar }) => {
   const navigate = useNavigate();
   const { alerts, readAlerts, currentUser, logout } = useComplaints();
 
@@ -60,49 +59,79 @@ const StaffTopbar = () => {
   }, []);
 
   return (
-    <header className="staff-topbar">
-      <div className="staff-topbar-left" onClick={() => navigate('/staff/dashboard')} style={{ cursor: 'pointer' }}>
-        <h5 className="staff-topbar-title">CityZen Staff Portal</h5>
-        <div className="staff-topbar-breadcrumb">
-          <span className="staff-topbar-dept">Municipal Command</span>
-          <span className="staff-topbar-separator">•</span>
-          <span className="staff-topbar-zone">Zone 2 - North Chennai</span>
+    <header className="st-topbar">
+      {/* Left: greeting / breadcrumb pill */}
+      <div className="st-left">
+        <button
+          className="btn d-lg-none p-0 border-0 text-dark me-3"
+          onClick={toggleSidebar}
+          style={{ fontSize: '1.5rem', display: 'flex', alignItems: 'center' }}
+        >
+          <i className="bi bi-list"></i>
+        </button>
+        <div className="st-greeting-pill" title="Staff command portal details">
+          <i className="bi bi-building-fill st-sun-icon" style={{ color: 'var(--primary)' }}></i>
+          <span>Municipal Command • North Chennai</span>
         </div>
       </div>
 
-      <div className="staff-topbar-right">
+      {/* Right: actions */}
+      <div className="st-right">
         {weather && (
-          <div className="staff-topbar-weather animate-fade-in d-none d-md-flex align-items-center me-4">
-            <i className={`bi bi-${weather.temperature > 30 ? 'sun-fill text-warning' : 'cloud-sun-fill text-info'} fs-5 me-2`}></i>
-            <div className="text-end lh-1">
-              <span className="d-block fw-bold small text-dark">{weather.name}</span>
-              <span className="d-block small text-muted">{Math.round(weather.temperature)}°C</span>
-            </div>
+          <div className="st-greeting-pill d-none d-md-inline-flex" style={{ background: '#F0F9FF', border: '1px solid #BAE6FD', color: '#0369A1' }}>
+            <i className={`bi bi-${weather.temperature > 30 ? 'sun-fill' : 'cloud-sun-fill'} me-1`} style={{ color: '#0EA5E9' }}></i>
+            <span>{weather.name} • {Math.round(weather.temperature)}°C</span>
           </div>
         )}
 
-        <div className="staff-topbar-notification-box">
-          <button className="staff-topbar-icon-btn ripple" onClick={() => navigate('/staff/alerts')}>
+        {/* Notification bell */}
+        <div className="st-bell-wrap" onClick={() => navigate('/staff/alerts')}>
+          <button className="st-bell-btn">
             <i className="bi bi-bell-fill"></i>
-            {unreadCount > 0 && (
-              <span className="staff-topbar-badge">{unreadCount}</span>
-            )}
           </button>
+          {unreadCount > 0 && (
+            <span className="st-badge">{unreadCount}</span>
+          )}
         </div>
 
-        <div className="staff-topbar-profile-section">
+        {/* Profile Dropdown */}
+        <div className="dropdown">
           <button
-            className="staff-topbar-user-btn ripple"
-            onClick={() => navigate('/staff/profile')}
+            className="st-profile-btn d-flex align-items-center"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            style={{ border: '1.5px solid var(--border)', background: 'var(--bg-soft)', borderRadius: '12px' }}
           >
-            <div className="staff-topbar-user-info">
-              <span className="staff-topbar-user-name">{userDisplayName}</span>
-              <span className="staff-topbar-user-id">{userId}</span>
+            <div className="st-profile-text d-none d-md-flex" style={{ marginRight: '10px' }}>
+              <span className="st-profile-name">{userDisplayName}</span>
+              <span className="st-profile-city">{userId}</span>
             </div>
-            <div className="staff-topbar-avatar">
-              <span className="staff-topbar-avatar-text">{userInitials}</span>
-            </div>
+            <div className="st-avatar">{userInitials}</div>
+            <i className="bi bi-chevron-down ms-2 small opacity-50" style={{ fontSize: '0.75rem' }}></i>
           </button>
+
+          <ul className="dropdown-menu dropdown-menu-end st-dropdown-menu animate-slide-up">
+            <li className="px-3 py-2 border-bottom mb-2">
+              <div className="fw-bold small">{userDisplayName}</div>
+              <div className="text-muted extra-small" style={{ fontSize: '0.7rem' }}>{currentUser?.email || 'staff@cityzen.gov'}</div>
+            </li>
+            <li>
+              <button className="dropdown-item" onClick={() => navigate('/staff/profile')}>
+                <i className="bi bi-person me-2"></i> My Profile
+              </button>
+            </li>
+            <li>
+              <button className="dropdown-item" onClick={() => navigate('/staff/schedule')}>
+                <i className="bi bi-calendar-check me-2"></i> Tasks & Schedule
+              </button>
+            </li>
+            <li><hr className="dropdown-divider" /></li>
+            <li>
+              <button className="dropdown-item text-danger" onClick={handleLogout}>
+                <i className="bi bi-box-arrow-right me-2"></i> Sign Out
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
     </header>

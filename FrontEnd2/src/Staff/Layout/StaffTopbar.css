@@ -1,159 +1,200 @@
-/* Staff Topbar Styles */
-.staff-topbar {
-    height: 70px;
-    position: fixed;
-    left: 280px;
-    right: 0;
-    top: 0;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(12px);
+/* ============================================================
+   Staff Topbar — Premium Redesign (Citizen/User Style Sync)
+   ============================================================ */
+.st-topbar {
+    height: 64px;
+    background: var(--sidebar-bg);
     border-bottom: 1px solid var(--border);
-    z-index: 1000;
-    transition: all 0.3s ease;
-    box-shadow: var(--shadow-sm);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 2rem;
-}
-
-.staff-topbar-left {
-    display: flex;
-    flex-direction: column;
-}
-
-.staff-topbar-title {
-    margin-bottom: 0;
-    font-weight: 700;
-    color: var(--primary);
-    font-size: 1.25rem;
-}
-
-.staff-topbar-breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-}
-
-.staff-topbar-dept {
-    font-weight: 600;
-}
-
-.staff-topbar-separator {
-    color: var(--text-muted);
-}
-
-.staff-topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-}
-
-.staff-topbar-notification-box {
-    position: relative;
-}
-
-.staff-topbar-icon-btn {
-    border: 0;
-    background: transparent;
-    font-size: 1.25rem;
-    color: var(--text-secondary);
-    position: relative;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: all 0.2s ease;
-}
-
-.staff-topbar-icon-btn:hover {
-    background-color: var(--bg-soft);
-    color: var(--primary);
-}
-
-.staff-topbar-badge {
-    position: absolute;
+    padding: 0 1.75rem;
+    gap: 1rem;
+    position: fixed;
     top: 0;
     right: 0;
-    background-color: var(--danger);
-    color: white;
-    font-size: 0.6rem;
-    width: 16px;
-    height: 16px;
+    left: 260px;
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+/* ── Left ─────────────────────────────────────────────────── */
+.st-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.st-greeting-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1D4ED8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 50px;
+}
+
+.st-sun-icon {
+    font-size: 0.9rem;
+    color: #3B82F6;
+}
+
+/* ── Right ────────────────────────────────────────────────── */
+.st-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Bell */
+.st-bell-wrap {
+    position: relative;
+    cursor: pointer;
+}
+
+.st-bell-btn {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--sidebar-bg);
+    color: var(--text-muted);
+    font-size: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.st-bell-btn:hover {
+    background: var(--bg-soft);
+    color: var(--primary);
+    border-color: var(--primary-light);
+}
+
+.st-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--danger);
+    color: var(--text-invert);
+    font-size: 0.6rem;
+    font-weight: 800;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    border: 2px solid white;
-}
-
-.staff-topbar-profile-section {
-    border-left: 1px solid var(--border);
-    padding-left: 1.5rem;
-}
-
-.staff-topbar-user-btn {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    border: 0;
-    background: transparent;
-    padding: 4px 8px;
-    border-radius: var(--radius-lg);
-    transition: all 0.2s ease;
+    justify-content: center;
+    border: 2px solid var(--sidebar-bg);
 }
 
-.staff-topbar-user-btn:hover {
-    background-color: var(--bg-soft);
-}
-
-.staff-topbar-user-info {
+/* Profile button */
+.st-profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px 5px 14px;
+    background: var(--bg-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
     text-align: right;
+}
+
+.st-profile-btn:hover {
+    background: var(--bg-soft);
+    border-color: var(--primary-light);
+}
+
+.st-profile-text {
     display: flex;
     flex-direction: column;
+    gap: 1px;
 }
 
-.staff-topbar-user-name {
+.st-profile-name {
+    font-size: 0.85rem;
     font-weight: 700;
-    font-size: 0.875rem;
-    color: var(--primary);
+    color: var(--text-main);
+    white-space: nowrap;
+    line-height: 1;
 }
 
-.staff-topbar-user-id {
-    font-size: 0.75rem;
+.st-profile-city {
+    font-size: 0.7rem;
     color: var(--text-muted);
+    white-space: nowrap;
+    line-height: 1;
 }
 
-.staff-topbar-avatar {
-    width: 38px;
-    height: 38px;
-    background: var(--secondary);
-    border-radius: 50%;
+.st-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: var(--text-invert);
+    font-size: 0.78rem;
+    font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
-    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    flex-shrink: 0;
 }
 
-.staff-topbar-avatar-text {
-    font-weight: 700;
-    font-size: 0.9rem;
-}
-
-.staff-topbar-weather {
-    background-color: rgba(255, 255, 255, 0.5);
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
-}
-
-@media (max-width: 991.98px) {
-    .staff-topbar {
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .st-topbar {
         left: 0;
+        padding: 0 1.25rem;
     }
+}
+
+@media (max-width: 640px) {
+    .st-greeting-pill {
+        display: none;
+    }
+
+    .st-profile-text {
+        display: none;
+    }
+}
+
+/* ── Dropdown Menu Unification ───────────────────────────── */
+.st-dropdown-menu {
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-lg) !important;
+    border-radius: 16px !important;
+    padding: 0.5rem !important;
+    min-width: 220px !important;
+    margin-top: 10px !important;
+    background: var(--sidebar-bg) !important;
+    backdrop-filter: blur(16px);
+}
+
+.st-dropdown-menu .dropdown-item {
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+.st-dropdown-menu .dropdown-item:hover {
+    background: var(--bg-soft) !important;
+    color: var(--primary) !important;
+    padding-left: 1.25rem;
 }

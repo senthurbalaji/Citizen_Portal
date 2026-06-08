@@ -21,7 +21,7 @@
 .admin-main-content {
     flex: 1;
     padding: 2rem;
-    margin-top: 70px;
+    margin-top: 64px;
     /* Topbar height */
     overflow-x: hidden;
     animation: fadeIn 0.5s ease-out;

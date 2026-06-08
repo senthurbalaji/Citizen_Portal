@@ -1,81 +1,64 @@
 import { NavLink } from "react-router-dom";
-import logo from "../../assets/logo/cityzen-logo.png";
 import Logo from "../../Components/Logo";
 import "./StaffSidebar.css";
 
-const StaffSidebar = () => {
+const NAV_ITEMS = [
+  { to: "/staff/dashboard", icon: "grid-1x2-fill", label: "Dashboard" },
+  { to: "/staff/schedule", icon: "calendar-check-fill", label: "Tasks & Schedule" },
+  { to: "/staff/history", icon: "clock-history", label: "Task History" },
+  { to: "/staff/services", icon: "lightning-charge-fill", label: "Service Requests" },
+  { to: "/staff/alerts", icon: "bell-fill", label: "City Alerts" },
+  { to: "/staff/news", icon: "newspaper", label: "News Feed" },
+  { to: "/staff/profile", icon: "person-circle", label: "Profile" },
+];
+
+const StaffSidebar = ({ isOpen, toggleSidebar }) => {
+  const closeSidebarOnMobile = () => {
+    if (window.innerWidth < 1024) {
+      toggleSidebar();
+    }
+  };
+
   return (
-    <aside className="sidebar-container">
-      {/* Logo Section */}
-      <div className="sidebar-header">
-        <Logo className="sidebar-logo" style={{ width: '32px', height: '32px' }} />
-        <span className="sidebar-brand">CityZen</span>
+    <aside className={`ss-sidebar ${isOpen ? 'ss-sidebar--open' : ''}`}>
+      {/* Brand */}
+      <div className="ss-brand">
+        <div className="ss-brand-logo">
+          <Logo style={{ width: '28px', height: '28px' }} />
+        </div>
+        <span className="ss-brand-name">CityZen Staff</span>
       </div>
 
-      <nav className="sidebar-nav">
-        <NavLink
-          to="/staff/dashboard"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
-        >
-          <i className="bi bi-speedometer2"></i>
-          Dashboard
-        </NavLink>
+      {/* Section label */}
+      <div className="ss-section-label">Command Menu</div>
 
-        <NavLink
-          to="/staff/schedule"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
-        >
-          <i className="bi bi-calendar-check"></i>
-          Tasks & Schedule
-        </NavLink>
-
-        <NavLink
-          to="/staff/history"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
-        >
-          <i className="bi bi-clock-history"></i>
-          Task History
-        </NavLink>
-
-        <NavLink
-          to="/staff/services"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
-        >
-          <i className="bi bi-gear-wide-connected"></i>
-          Service Requests
-        </NavLink>
-
-        <NavLink
-          to="/staff/alerts"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
-        >
-          <i className="bi bi-bell"></i>
-          City Alerts
-        </NavLink>
-
-        <NavLink
-          to="/staff/news"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
-        >
-          <i className="bi bi-newspaper"></i>
-          News Feed
-        </NavLink>
-
-        <NavLink
-          to="/staff/profile"
-          className={({ isActive }) => `sidebar-link ${isActive ? "active" : ""}`}
-        >
-          <i className="bi bi-person-circle"></i>
-          Profile
-        </NavLink>
+      {/* Nav links */}
+      <nav className="ss-nav">
+        {NAV_ITEMS.map(({ to, icon, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) => `ss-link${isActive ? ' ss-link--active' : ''}`}
+            onClick={closeSidebarOnMobile}
+          >
+            <span className="ss-link-icon">
+              <i className={`bi bi-${icon}`}></i>
+            </span>
+            <span className="ss-link-label">{label}</span>
+          </NavLink>
+        ))}
       </nav>
 
-      <div className="sidebar-footer">
-        <div className="p-3 rounded-3 bg-soft-primary border border-primary-subtle">
-          <p className="text-secondary text-uppercase fw-bold mb-2" style={{ fontSize: '0.7rem' }}>Status</p>
-          <div className="d-flex align-items-center text-success fw-bold small">
-            <i className="bi bi-circle-fill me-2" style={{ fontSize: '8px' }}></i>
-            <span>Connected Online</span>
+      {/* Footer Status Card */}
+      <div className="ss-footer">
+        <div className="ss-status-card">
+          <div className="ss-status-icon"><i className="bi bi-shield-fill-check"></i></div>
+          <div>
+            <div className="ss-status-title">System Status</div>
+            <div className="ss-status-badge online">
+              <span className="pulse-dot"></span>
+              Connected
+            </div>
           </div>
         </div>
       </div>

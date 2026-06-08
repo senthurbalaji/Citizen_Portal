@@ -17,7 +17,7 @@ const NewsWidget = () => {
                     <i className="bi bi-newspaper me-2" style={{ color: '#F59E0B' }}></i>
                     Latest City News
                 </div>
-                <button className="btn btn-link cdb-view-all p-0" onClick={() => navigate('/citizen/news')}>
+                <button className="cdb-view-all border-0" onClick={() => navigate('/citizen/news')}>
                     View All
                 </button>
             </div>
@@ -46,9 +46,12 @@ const NewsWidget = () => {
                         ))}
                     </div>
                 ) : (
-                    <div className="text-center text-muted p-4">
-                        <i className="bi bi-newspaper fs-1 d-block mb-2 opacity-50"></i>
-                        <p className="small m-0">No recent local news found.</p>
+                    <div className="cdb-empty-state">
+                        <div className="cdb-empty-icon-wrapper" style={{ background: 'rgba(245, 158, 11, 0.08)', color: '#F59E0B' }}>
+                            <i className="bi bi-newspaper"></i>
+                        </div>
+                        <h6 className="cdb-empty-title">No Local News</h6>
+                        <p className="cdb-empty-text mb-0">Check back later for official announcements, community events, and updates from your municipality.</p>
                     </div>
                 )}
             </div>

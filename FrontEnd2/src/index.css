@@ -1610,6 +1610,67 @@ h6 {
   border-radius: 9999px !important;
 }
 
+/* ============================================================
+   Global Reusable Empty State Styles
+   ============================================================ */
+.cdb-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.25);
+  border: 1.5px dashed var(--border);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.cdb-empty-state:hover {
+  background: rgba(255, 255, 255, 0.45);
+  border-color: var(--accent);
+}
+
+.cdb-empty-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  animation: cdbPulseGlow 3s infinite ease-in-out;
+}
+
+@keyframes cdbPulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(37, 99, 235, 0.12);
+  }
+}
+
+.cdb-empty-title {
+  font-weight: 800;
+  color: var(--text-main);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.cdb-empty-text {
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+  max-width: 340px;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
 
 
 

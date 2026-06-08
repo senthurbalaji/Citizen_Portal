@@ -1,153 +1,214 @@
-/* Staff Sidebar Styles - Modern Glass */
-.staff-sidebar-header {
-    padding: 2.5rem 1.5rem 1.5rem;
+/* ============================================================
+   Staff Sidebar — Premium Redesign (Citizen/User Style Sync)
+   ============================================================ */
+.ss-sidebar {
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1050;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border-right: 1px solid var(--border);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 1024px) {
+    .ss-sidebar {
+        transform: translateX(-100%);
+    }
+    .ss-sidebar.ss-sidebar--open {
+        transform: translateX(0);
+    }
+}
+
+/* ── Brand ────────────────────────────────────────────────── */
+.ss-brand {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
+    gap: 12px;
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid var(--border);
 }
 
-.staff-sidebar-logo-box {
-    width: 32px;
-    height: 32px;
+.ss-brand-logo {
+    width: 40px;
+    height: 40px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-.staff-sidebar-logo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.staff-sidebar-brand {
-    font-size: 1.25rem;
+.ss-brand-name {
+    font-size: 1.15rem;
     font-weight: 800;
     color: var(--primary);
     letter-spacing: -0.5px;
 }
 
-.staff-sidebar-nav {
-    flex: 1;
-    padding: 0 1rem;
+/* ── Section Label ────────────────────────────────────────── */
+.ss-section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    padding: 18px 20px 8px;
+    opacity: 0.8;
+}
+
+/* ── Nav ──────────────────────────────────────────────────── */
+.ss-nav {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
+    padding: 0 12px;
+    flex: 1;
     overflow-y: auto;
 }
 
-.staff-sidebar-link {
-    display: flex;
-    align-items: center;
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-lg);
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    margin-bottom: 0.25rem;
-    border: 1px solid transparent;
-    position: relative;
-    cursor: pointer;
-    z-index: 10;
+.ss-nav::-webkit-scrollbar {
+    width: 4px;
 }
 
-.staff-sidebar-link:hover {
-    background-color: rgba(255, 255, 255, 0.6);
+.ss-nav::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+.ss-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.ss-link:hover {
+    background: var(--bg-soft);
     color: var(--primary);
     transform: translateX(2px);
 }
 
-.staff-sidebar-link-active {
-    background: linear-gradient(90deg, var(--bg-soft-primary) 0%, rgba(255, 255, 255, 0) 100%);
+.ss-link:hover .ss-link-icon {
+    background: var(--bg-soft);
     color: var(--primary);
-    font-weight: 700;
+}
+
+.ss-link--active {
+    background: linear-gradient(90deg, var(--bg-soft-primary) 0%, rgba(255, 255, 255, 0) 100%) !important;
+    color: var(--primary) !important;
+    font-weight: 700 !important;
     border-left: 3px solid var(--primary);
     border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-    box-shadow: none;
 }
 
-.staff-sidebar-link-active:hover {
-    background: linear-gradient(90deg, var(--bg-soft-primary) 0%, rgba(255, 255, 255, 0.5) 100%);
-    color: var(--primary);
-    opacity: 1;
+.ss-link--active .ss-link-icon {
+    background: var(--bg-soft-primary) !important;
+    color: var(--primary) !important;
 }
 
-.staff-sidebar-link i {
-    font-size: 1.25rem;
-    transition: all 0.2s ease;
-    opacity: 0.7;
-    margin-right: 0.75rem;
-}
-
-.staff-sidebar-link-active i {
-    color: var(--primary);
-    opacity: 1;
-    transform: scale(1.1);
-}
-
-.staff-sidebar-link:hover i {
-    opacity: 1;
-    color: var(--primary);
-}
-
-.staff-sidebar-link-active:hover i {
-    color: var(--accent-subtle);
-}
-
-.staff-sidebar-container {
-    width: 280px;
-    height: 100vh;
-    position: fixed;
-    top: 0;
-    left: 0;
-    background: var(--sidebar-bg);
-    border-right: 1px solid var(--border);
-    z-index: 1050;
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    box-shadow: var(--shadow-sm);
-}
-
-.staff-sidebar-footer {
+.ss-link-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
     background: var(--bg-soft);
-    padding: 1rem;
-}
-
-/* Status Badge Styles */
-.staff-sidebar-status-card {
-    padding: 1rem;
-    border-radius: var(--radius-lg);
-    background-color: rgba(255, 255, 255, 0.5);
-    border: 1px solid var(--border);
-}
-
-.staff-sidebar-status-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 0.5rem;
-    letter-spacing: 0.5px;
-}
-
-.staff-sidebar-status-badge {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.ss-link-label {
+    flex: 1;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.ss-footer {
+    padding: 14px 12px 20px;
+    border-top: 1px solid var(--border);
+    background: transparent;
+}
+
+.ss-status-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.ss-status-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.ss-status-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.ss-status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
     font-weight: 700;
 }
 
-.staff-sidebar-status-badge.online {
+.ss-status-badge.online {
     color: var(--success);
 }
 
-.staff-sidebar-status-badge i {
-    font-size: 8px;
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulse 1.5s infinite;
 }
 
-@media (max-width: 991.98px) {
-    .staff-sidebar-container {
-        transform: translateX(-100%);
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
     }
 }
